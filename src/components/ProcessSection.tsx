@@ -93,7 +93,7 @@ export default function ProcessSection({ onOpenContact }: ProcessSectionProps) {
                     </span>
                   </h2>
                   <p className="text-base leading-[1.65] text-[#B8C7E0]">
-                    A clear, proven path from raw Excel PO sheet to press-ready bulk output — with
+                    Excel / CSV data → InDesign template & data merge → barcode / QR variable data → bulk hang tag & label print-ready PDF. I check size, colour and spec before output, so production does not stop for artwork mistakes.
                     transparent milestones and zero guesswork.
                   </p>
                 </div>
