@@ -33,7 +33,7 @@ export default function ClientsSection({ onOpenContact }: ClientsSectionProps) {
 
           <div className="lg:col-span-4 border-t lg:border-t-0 lg:border-l border-blue-200/15 pt-5 lg:pt-0 lg:pl-8">
             <p className="font-display text-3xl sm:text-4xl font-extrabold text-white tabular-nums">
-              18<span className="text-[#22D3EE]">+</span>
+              19<span className="text-[#22D3EE]">+</span>
             </p>
             <p className="mt-1 text-xs font-mono text-[#B8C7E0]">Years Experience · Dhaka &amp; Gazipur</p>
           </div>
