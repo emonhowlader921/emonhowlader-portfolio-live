@@ -24,7 +24,7 @@ export const BRAND = {
   role: seoConfig.role,
   specialty: 'Garments Accessories Design & Automation',
   tagline: 'LEARN SMART. WORK FAST. AUTOMATION MODE.',
-  experienceYears: 18,
+  experienceYears: 19,
   email: seoConfig.email,
   bookingBadge: 'Available for new projects — Dhaka / Worldwide',
   city: seoConfig.city,
@@ -33,7 +33,7 @@ export const BRAND = {
 };
 
 export const HERO_MARQUEE_TEXT =
-  'SENIOR GRAPHIC DESIGNER ✦ 18+ YEARS EXPERIENCE ✦ GARMENTS ACCESSORIES ✦ EXCEL TO INDESIGN ✦ BARCODE & DATA MATRIX ✦ BENGALI EXCEL TRAINING ✦ ';
+  'SENIOR GRAPHIC DESIGNER ✦ 19+ YEARS EXPERIENCE ✦ GARMENTS ACCESSORIES ✦ EXCEL TO INDESIGN ✦ BARCODE & DATA MATRIX ✦ BENGALI EXCEL TRAINING ✦ ';
 
 export const HERO_TRUST_BRANDS = [
   { code: 'HT', name: 'Hang Tags' },
@@ -341,12 +341,12 @@ export const PROFILE_FLIP_CARDS: DisciplineFlipCard[] = [
   {
     id: 'emon-howlader',
     title: 'Emon Howlader',
-    subtitle: 'Senior Graphic Designer · 18+ Years',
+    subtitle: 'Senior Graphic Designer · 19+ Years',
     badge: 'Dhaka & Gazipur, BD',
     image: SITE_IMAGES.heroPortrait.file,
     imageAlt: SITE_IMAGES.heroPortrait.alt,
     isPortrait: true,
-    bio: 'With 18+ years serving garment factories and accessories factories in Bangladesh, I personally handle every brief—from Illustrator main/neck/hang tag artwork and Excel formulas to automated InDesign bulk label layout.',
+    bio: 'With 19+ years serving garment factories and accessories factories in Bangladesh, I personally handle every brief—from Illustrator main/neck/hang tag artwork and Excel formulas to automated InDesign bulk label layout.',
     insightTitle: 'WORKFLOW MOTTO',
     insight:
       'I spot a 0.5mm bleed error or broken EAN check digit immediately—and teach complex Excel logic in clear Bengali.',
