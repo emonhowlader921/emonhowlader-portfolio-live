@@ -476,7 +476,7 @@ export default function HeroSection({ onOpenContact }: HeroSectionProps) {
 
                 <div className="relative z-10 mt-auto pt-4">
                   <p className="font-display text-[3.1rem] xl:text-[3.4rem] font-extrabold tracking-tight text-white tabular-nums leading-none">
-                    18<span className="text-[#38BDF8]">+</span>
+                    19<span className="text-[#38BDF8]">+</span>
                   </p>
                   <p className="mt-2 text-xs sm:text-[13px] text-blue-100/85 leading-snug">
                     Years Experience · Garments Accessories &amp; Automation
