@@ -136,7 +136,7 @@ export interface ProcessStep {
 export const PROCESS_STEPS: ProcessStep[] = [
   {
     number: '01',
-    title: 'Discover',
+    title: 'Receive & Check',
     description:
       'I audit your buyer trim manual, label dimensions, substrate stock, and raw Excel PO files from garment and accessories factories.',
     duration: '1–2 Days',
@@ -144,7 +144,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
   },
   {
     number: '02',
-    title: 'Define',
+    title: 'Data Prepare',
     description:
       'I structure the variable data schema, Excel lookup rules, barcode/QR symbologies, and master die-line grid before layout opens.',
     duration: '1–2 Days',
@@ -152,7 +152,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
   },
   {
     number: '03',
-    title: 'Design',
+    title: 'Template & Merge',
     description:
       'I craft crisp typographic artwork, Pantone separations, wash icon sets, hang tags, woven neck labels, and reusable master templates.',
     duration: '2–3 Days',
@@ -168,7 +168,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
   },
   {
     number: '05',
-    title: 'Launch',
+    title: 'Proof & Print-Ready',
     description:
       'I run full Acrobat pre-press preflighting, thermal DPI checks, and deliver press-ready PDF/X files with ongoing optimization.',
     duration: 'Ongoing',
