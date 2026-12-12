@@ -9,7 +9,7 @@
   --color-surface: #091c3e;
   --color-surface-elevated: #0e2652;
   --color-accent: #2563eb;
-  --color-accent-cyan: #22d3ee;
+  --color-accent-cyan: #22d3ee;  --animate-globe-rotate: globe-rotate 45s linear infinite;  @keyframes globe-rotate {    to {      transform: rotate(360deg);    }  }
 }
 
 @layer base {
