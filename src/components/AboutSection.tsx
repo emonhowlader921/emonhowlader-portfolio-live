@@ -184,7 +184,7 @@ export default function AboutSection() {
             >
               {/* Attached Blue Globe Graphic replacing the blue sphere */}
               <div className="pointer-events-none absolute inset-x-0 top-6 bottom-28 flex items-center justify-center p-4">
-                            <div className="relative aspect-square w-[min(340px,82vw)] shrink-0"><img src="/images/about-globe-wireframe.png" alt="Blue wireframe globe with orbit rings by Emon Howlader" className="h-full w-full select-none object-contain mix-blend-screen animate-globe-rotate motion-reduce:animate-none" loading="lazy" decoding="async" draggable={false} /></div>
+                            <div className="relative aspect-square w-[min(420px,82vw)] shrink-0"><img src="/images/about-globe-wireframe.png" alt="Blue wireframe globe with orbit rings by Emon Howlader" className="h-full w-full select-none object-contain mix-blend-screen animate-globe-rotate motion-reduce:animate-none" loading="lazy" decoding="async" draggable={false} /></div>
               </div>
 
               <div
