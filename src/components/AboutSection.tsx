@@ -173,7 +173,7 @@ export default function AboutSection() {
         className="mx-auto max-w-7xl px-5 sm:px-8"
       >
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10 items-start">
-          {/* Left Column: Arched Dark Navy Grid Panel with Replaced Polyhedron Wireframe + Contained EST. 19+ & Currently Crafting */}
+          {/* Left Column: Arched Dark Navy Grid Panel with Replaced Blue Globe + Contained EST. 19+ & Currently Crafting */}
           <div className="lg:col-span-5 relative">
             <div
               style={{
@@ -182,9 +182,9 @@ export default function AboutSection() {
               }}
               className="relative overflow-hidden rounded-t-[260px] rounded-b-[24px] border border-white/14 bg-[#06142B] p-5 sm:p-7 min-h-[420px] sm:min-h-[465px] flex flex-col justify-end shadow-[0_28px_80px_rgba(2,8,24,0.8)]"
             >
-              {/* Attached Polyhedron Wireframe Graphic replacing the blue sphere */}
+              {/* Attached Blue Globe Graphic replacing the blue sphere */}
               <div className="pointer-events-none absolute inset-x-0 top-6 bottom-28 flex items-center justify-center p-4">
-                <svg viewBox="0 0 200 200" role="img" aria-label="Animated blue geometric wireframe polyhedron by Emon Howlader" className="h-full w-full animate-[spin_24s_linear_infinite]"><g fill="none" stroke="#38bdf8" strokeWidth="1.5"><polygon points="100,10 180,60 160,150 100,190 40,150 20,60" /><polygon points="100,10 140,80 100,190 60,80" /><polygon points="20,60 140,80 180,60" /><polygon points="40,150 60,80 160,150" /><circle cx="100" cy="100" r="34" stroke="#818cf8" /></g><g fill="#e0f2fe"><circle cx="100" cy="10" r="3" /><circle cx="180" cy="60" r="3" /><circle cx="160" cy="150" r="3" /><circle cx="100" cy="190" r="3" /><circle cx="40" cy="150" r="3" /><circle cx="20" cy="60" r="3" /></g></svg>
+                            <img src="/images/about-globe.png" alt="Blue globe by Emon Howlader" className="h-full w-full max-h-[320px] max-w-[320px] object-contain animate-[spin_40s_linear_infinite]" loading="lazy" decoding="async" draggable={false} />
               </div>
 
               <div
