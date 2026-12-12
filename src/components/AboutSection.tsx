@@ -184,13 +184,7 @@ export default function AboutSection() {
             >
               {/* Attached Polyhedron Wireframe Graphic replacing the blue sphere */}
               <div className="pointer-events-none absolute inset-x-0 top-6 bottom-28 flex items-center justify-center p-4">
-                <img
-                  src={UPLOADED_ASSETS.aboutPolyhedron}
-                  alt={UPLOADED_ASSETS.aboutPolyhedronAlt}
-                  loading="lazy"
-                  decoding="async"
-                  className="animate-spin-slow h-full max-h-[320px] w-auto object-contain [mask-image:radial-gradient(circle_at_center,black_62%,transparent_94%)] opacity-95"
-                />
+                <svg viewBox="0 0 200 200" role="img" aria-label="Animated blue geometric wireframe polyhedron by Emon Howlader" className="h-full w-full animate-[spin_24s_linear_infinite]"><g fill="none" stroke="#38bdf8" strokeWidth="1.5"><polygon points="100,10 180,60 160,150 100,190 40,150 20,60" /><polygon points="100,10 140,80 100,190 60,80" /><polygon points="20,60 140,80 180,60" /><polygon points="40,150 60,80 160,150" /><circle cx="100" cy="100" r="34" stroke="#818cf8" /></g><g fill="#e0f2fe"><circle cx="100" cy="10" r="3" /><circle cx="180" cy="60" r="3" /><circle cx="160" cy="150" r="3" /><circle cx="100" cy="190" r="3" /><circle cx="40" cy="150" r="3" /><circle cx="20" cy="60" r="3" /></g></svg>
               </div>
 
               <div
