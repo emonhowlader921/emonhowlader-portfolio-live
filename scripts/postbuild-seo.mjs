@@ -160,7 +160,7 @@ const routes = [];
 // 1. Homepage (dist/index.html)
 const homeFallback = `
   <main data-prerender="seo-fallback">
-    <h1>${escapeHtml(seo.ownerName)} — ${escapeHtml(seo.role)} with 18+ Years in Bangladesh</h1>
+    <h1>${escapeHtml(seo.ownerName)} — ${escapeHtml(seo.role)} with 19+ Years in Bangladesh</h1>
     <p>${escapeHtml(seo.metaDescription)}</p>
     <section>
       <h2>Services for Garment &amp; Accessories Factories in Dhaka and Gazipur</h2>
