@@ -205,7 +205,7 @@ export default function HeroSection({ onOpenContact }: HeroSectionProps) {
 
       <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 pt-2 pb-6 lg:pt-4 lg:pb-8">
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-8">
-          {/* Left Column (5 / 12): Senior Graphic Designer (18+ years) first */}
+          {/* Left Column (5 / 12): Senior Graphic Designer (19+ years) first */}
           <div className="lg:col-span-5 space-y-5 relative z-20">
             {/* Available for New Projects Pill Badge with Pulsing Green Dot */}
             <motion.div
@@ -284,7 +284,7 @@ export default function HeroSection({ onOpenContact }: HeroSectionProps) {
                     className="inline-block font-serif italic font-normal transition-colors duration-150 mr-3"
                     style={{ color: wordShadeColor(0.76, '#38BDF8', '#A5F3FC') }}
                   >
-                    18+
+                    19+
                   </motion.span>
                   <motion.span
                     initial={{ opacity: 0, y: 28, clipPath: 'inset(0 0 100% 0)' }}
@@ -329,7 +329,7 @@ export default function HeroSection({ onOpenContact }: HeroSectionProps) {
                 transition={{ duration: 0.55, delay: 0.45 }}
                 className="max-w-[31rem] text-base sm:text-[16.5px] leading-[1.64] text-[#D3E0F4]"
               >
-                Senior Graphic Designer with <strong className="font-semibold text-white">18+ years</strong> of experience in{' '}
+                Senior Graphic Designer with <strong className="font-semibold text-white">19+ years</strong> of experience in{' '}
                 <strong className="font-semibold text-white">{BRAND.specialty}</strong> for Dhaka &amp; Gazipur
                 garment and accessories factories—delivering hang tags, woven &amp; care labels, size &amp; main labels,
                 barcode/QR labels, carton stickers, polybags, Excel to InDesign data merge, pre-press, and Bengali Excel training.
@@ -512,7 +512,7 @@ export default function HeroSection({ onOpenContact }: HeroSectionProps) {
                 {/* Honest Location & Direct Workflow Row */}
                 <div className="flex items-center justify-between border-t border-white/12 pt-3 text-xs font-mono">
                   <span className="font-semibold text-[#38BDF8]">Dhaka · Worldwide</span>
-                  <span className="text-[11px] text-blue-100/80">18+ Yrs · Direct</span>
+                  <span className="text-[11px] text-blue-100/80">19+ Yrs · Direct</span>
                 </div>
               </div>
             </div>
