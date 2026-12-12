@@ -330,7 +330,7 @@ export default function AboutSection() {
             </h2>
 
             <p className="text-base sm:text-[17px] leading-[1.68] text-[#B8C7E0]">
-              When you partner with <strong className="font-semibold text-white">Smart Automation by Emon</strong>,
+              I am Emon Howlader, a Senior Graphic Designer with 19+ years in garments accessories design and pre-press. I build Excel to InDesign automation for bulk hang tags and labels, and I teach this automation in Bengali so other designers can work with fewer mistakes. When you work with <strong className="font-semibold text-white">Smart Automation by Emon</strong>,
               you work directly with me from first trim file audit to final pre-press release. No account
               managers, no junior hand-offs—just senior craftsmanship across garment factory accessories
               design, Excel formula engineering, and bulk Excel to InDesign data merge.
