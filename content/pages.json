@@ -1,21 +1,33 @@
 {
   "pages": [
     {
-      "title": "Bangladesh Apparel Trim Pre-Press Guide",
-      "slug": "bangladesh-apparel-trim-prepress-guide",
-      "seoTitle": "Bangladesh Garments Accessories Pre-Press Guide | Emon Howlader",
-      "seoDescription": "Essential pre-press guidelines for hang tags, woven labels, care labels, photo inlays, polybag warnings, and carton stickers in Dhaka and Gazipur.",
-      "heroImageSlot": "workPriceCarton",
-      "status": "published",
       "showInMenu": true,
-      "ctaLabel": "Discuss Pre-Press Spec",
       "body": "Production teams in Dhaka and Gazipur handle tight factory lead times across offset hang tags, rotary satin care labels, high-density woven neck labels, and thermal barcode stickers.\n\nEvery layout requires verified die-line clearances, foil knockouts, clean UTF-8 CSV data merges, and PDF/X-4 Acrobat preflight passes before hitting the press.\n\nUse this reference guide alongside my dedicated Service Landing Pages and Bengali Excel lessons to keep bulk label runs error-free from buyer PO receipt to final carton dispatch.",
+      "ctaLabel": "Discuss Pre-Press Spec",
+      "slug": "bangladesh-apparel-trim-prepress-guide",
+      "status": "published",
       "faq": [
         {
           "q": "Can I create more pages like this from the /admin dashboard?",
           "a": "Yes! Inside /admin -> Custom Pages, you can add unlimited published or draft pages and toggle menu visibility without editing code."
         }
-      ]
+      ],
+      "title": "Bangladesh Apparel Trim Pre-Press Guide",
+      "seoTitle": "Bangladesh Garments Accessories Pre-Press Guide | Emon Howlader",
+      "heroImageSlot": "workPriceCarton",
+      "seoDescription": "Essential pre-press guidelines for hang tags, woven labels, care labels, photo inlays, polybag warnings, and carton stickers in Dhaka and Gazipur."
+    },
+    {
+      "showInMenu": true,
+      "body": "If you make hundreds or thousands of hang tags, woven labels, care labels or barcode stickers by hand, you already know where the mistakes happen. One wrong size, one old price, one barcode copied into the wrong row — and the whole lot can be rejected.\n\nI build the automation for you. You send me your buyer tech pack, artwork and Excel or CSV data. I check the size, colour and spec first, clean the data, build the InDesign template, and merge your data into it with barcode, QR and variable fields in the right places. Then I proof the output and give you a print-ready PDF for bulk production.\n\nI have 19+ years in garments accessories design and pre-press in Bangladesh, and I also teach this automation in Bengali. I work with factories and buying houses in Bangladesh first, and with apparel teams in India, Vietnam and other countries where bulk label work is done every day.\n\nTo start, message me on WhatsApp with your tech pack and a sample of your data. I will tell you plainly what I need and what I can deliver.",
+      "ctaLabel": "Start a project",
+      "slug": "excel-to-indesign-automation-hang-tag-label",
+      "heroAlt": "Excel data moving into an InDesign template to generate bulk hang tags and labels with barcode and QR codes",
+      "status": "published",
+      "title": "Excel to InDesign Automation for Hang Tags and Labels",
+      "seoTitle": "Excel to InDesign Automation for Bulk Hang Tags & Labels | Emon Howlader",
+      "heroImageSlot": "workPriceCarton",
+      "seoDescription": "I turn your Excel or CSV data into print-ready bulk hang tags and labels with InDesign data merge, barcode and QR variable data. Based in Bangladesh, working with factories in India, Vietnam and other apparel countries."
     }
   ]
 }
