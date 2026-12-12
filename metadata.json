@@ -1,0 +1,6 @@
+{
+  "name": "Smart Automation by Emon",
+  "description": "Emon Howlader — Graphic Designer specializing in Garments Accessories Design, Excel to InDesign Automation, Barcode/QR/Data Matrix Systems, and Pre-Press Workflows.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,89 @@
+{
+  "posts": [
+    {
+      "number": "01",
+      "slug": "bengali-excel-xlookup-garments-po",
+      "category": "Tech",
+      "title": "Bengali Excel Lesson 01: XLOOKUP & INDEX-MATCH for Garments PO Sheets",
+      "seoTitle": "Bengali Excel Lesson 01: XLOOKUP for Garments PO Sheets | Emon Howlader",
+      "seoDescription": "Learn how XLOOKUP and INDEX-MATCH automate garment factory size-color PO matrices in Bengali for hang tags, care labels, and variable data workflows.",
+      "date": "Nov 2026",
+      "readTime": "6 min read",
+      "caption": "Automating buyer size-color matrix lookups in Bengali step-by-step.",
+      "imageSlot": "journalBengaliExcel",
+      "status": "published",
+      "ctaLabel": "Discuss Excel Automation",
+      "body": "Garment factory PO workbooks arrive from dozens of buyers in inconsistent layouts. Manual copy-pasting between size charts, color codes, and SKU breakdowns quickly leads to misprinted hang tags or wrong care labels.\n\nIn this Bengali Excel workflow lesson, we structure clean relational lookup keys using XLOOKUP and INDEX-MATCH so accessory designers extract exact garment style numbers, fiber codes, and retail prices cleanly in seconds.\n\nOnce validated inside Excel, the structured columns export straight to CSV for instant Excel to InDesign data merge bulk label layout.",
+      "faq": [
+        {
+          "q": "Why use XLOOKUP instead of manual filtering?",
+          "a": "XLOOKUP links style-color-size tables dynamically so updates flow across every hang tag and barcode sheet automatically."
+        }
+      ]
+    },
+    {
+      "number": "02",
+      "slug": "cleaning-csv-indesign-data-merge",
+      "category": "Design",
+      "title": "Bengali Excel Lesson 02: Cleaning Buyer CSV Data for InDesign Data Merge",
+      "seoTitle": "Cleaning Garment CSV Data for InDesign Data Merge | Emon Howlader",
+      "seoDescription": "Step-by-step TRIM, CLEAN, and TEXTJOIN Excel workflows to prevent broken fields during Excel to InDesign data merge bulk label pagination.",
+      "date": "Oct 2026",
+      "readTime": "5 min read",
+      "caption": "TRIM, CLEAN, and TEXTJOIN workflows to prevent broken InDesign fields.",
+      "imageSlot": "serviceExcelAutomation",
+      "status": "published",
+      "ctaLabel": "Explore InDesign Automation",
+      "body": "Hidden line breaks, trailing spaces, and inconsistent unicode characters inside buyer PO spreadsheets are the top cause of failed InDesign Data Merge runs.\n\nCombining TRIM, CLEAN, SUBSTITUTE, and TEXTJOIN inside a pre-flight staging sheet guarantees every main label, size label, and carton sticker record merges cleanly without overflow errors.\n\nWe also enforce automated character-count alerts before generating print PDFs for Dhaka and Gazipur accessories printers.",
+      "faq": []
+    },
+    {
+      "number": "03",
+      "slug": "automating-hang-tag-care-label-grids",
+      "category": "Design",
+      "title": "Bengali Excel Lesson 03: Automating Hang Tag & Care Label Variant Grids",
+      "seoTitle": "Automating Hang Tag & Care Label Grids in InDesign | Emon Howlader",
+      "seoDescription": "How to automate multi-language care labels, woven neck labels, size labels, and hang tag gang-run sheets using Excel variable data.",
+      "date": "Sep 2026",
+      "readTime": "7 min read",
+      "caption": "Structuring fiber percentages, ISO wash glyph codes, and bleed checks.",
+      "imageSlot": "galleryPriceTagGrid",
+      "status": "published",
+      "ctaLabel": "Request Hang Tag Sample",
+      "body": "Apparel export runs frequently combine multiple languages, ISO 3758 care symbols, woven neck label codes, and multi-currency hang tags within the same buyer order.\n\nBy mapping each wash icon glyph and translated fiber line into structured Excel columns, InDesign Data Merge switches symbols automatically on step-and-repeat gang-run press sheets.\n\nThis workflow eliminates manual placement mistakes across size XS through 3XL.",
+      "faq": []
+    },
+    {
+      "number": "04",
+      "slug": "barcode-qr-ean13-check-digit-formulas",
+      "category": "Strategy",
+      "title": "Bengali Excel Lesson 04: Barcode, QR & EAN-13 Check-Digit Formulas",
+      "seoTitle": "Barcode Label, QR Label & EAN-13 Check-Digit Excel Formulas | Emon Howlader",
+      "seoDescription": "Validate EAN-13, UPC-A, QR label, and carton sticker variable data inside Excel before thermal 300 DPI or offset label production.",
+      "date": "Aug 2026",
+      "readTime": "5 min read",
+      "caption": "Validating SKU barcodes inside Excel before thermal or offset production.",
+      "imageSlot": "galleryBarcodeRoll",
+      "status": "published",
+      "ctaLabel": "Book Barcode QA Audit",
+      "body": "A single wrong digit in an EAN-13 barcode label or QR label can reject an entire export carton shipment at retail distribution centers.\n\nWe build native Excel modulo-10 check-digit verification formulas that flag broken codes immediately in bright status columns long before pre-press PDF export.\n\nCombined with 300 DPI thermal quiet-zone margins and sharp bar-width reduction, every roll scans cleanly on first pass.",
+      "faq": []
+    },
+    {
+      "number": "05",
+      "slug": "teaching-designers-automation-mode",
+      "category": "Culture",
+      "title": "Bengali Excel Lesson 05: Teaching Designers to Think in Automation Mode",
+      "seoTitle": "Automation Mode Workflow for Garments Accessories Designers | Emon Howlader",
+      "seoDescription": "Why garment and accessories factory designers in Bangladesh save hours every week by combining Illustrator craft with Excel and InDesign automation.",
+      "date": "Jul 2026",
+      "readTime": "4 min read",
+      "caption": "Why learning smart spreadsheet logic frees more time for creative craft.",
+      "imageSlot": "serviceInDesignAutomation",
+      "status": "published",
+      "ctaLabel": "Start Training or Project",
+      "body": "Great graphic designers often spend 70% of their studio day doing repetitive SKU updates instead of high-value typography, foil direction, and buyer packaging strategy.\n\nLearning structured spreadsheet logic and Excel to InDesign data merge turns bulk label layouts into fast, repeatable systems—giving designers in Bangladesh more room for true creative craft and higher accuracy.",
+      "faq": []
+    }
+  ]
+}

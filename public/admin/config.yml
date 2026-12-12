@@ -1,0 +1,167 @@
+# Decap CMS Configuration — Smart Automation by Emon
+# GitHub OAuth credentials (GITHUB_CLIENT_ID & GITHUB_CLIENT_SECRET) are stored ONLY in Cloudflare Pages Environment Variables.
+
+backend:
+  name: github
+  repo: emonhowlader921/emonhowlader-portfolio-live
+  branch: main
+  base_url: https://emonhowlader.pages.dev
+  auth_endpoint: api/auth
+
+media_folder: "public/images"
+public_folder: "/images"
+publish_mode: simple
+
+collections:
+  - name: "settings"
+    label: "Site SEO, Contact & Images"
+    files:
+      - name: "seo"
+        label: "SEO & Contact Settings"
+        file: "content/seo.json"
+        fields:
+          - { label: "Brand / Studio Name", name: "siteName", widget: "string" }
+          - { label: "Owner Full Name", name: "ownerName", widget: "string" }
+          - { label: "Role Headline", name: "role", widget: "string" }
+          - { label: "Default SEO Title", name: "defaultTitle", widget: "string" }
+          - { label: "Meta Description", name: "metaDescription", widget: "text" }
+          - { label: "SEO Keywords (comma separated)", name: "keywords", widget: "text" }
+          - { label: "OG Share Title", name: "ogTitle", widget: "string" }
+          - { label: "OG Share Description", name: "ogDescription", widget: "text" }
+          - { label: "OG Share Image", name: "ogImage", widget: "image" }
+          - { label: "Canonical Domain URL", name: "canonicalBaseUrl", widget: "string" }
+          - { label: "Contact Email", name: "email", widget: "string" }
+          - { label: "City", name: "city", widget: "string" }
+          - { label: "Service Areas", name: "serviceAreas", widget: "string" }
+          - { label: "WhatsApp Brief Link", name: "whatsappShareUrl", widget: "string" }
+
+      - name: "images"
+        label: "Central Image Registry (Replace Photos & Alt Text)"
+        file: "content/images.json"
+        fields:
+          - label: "Site Image Slots"
+            name: "slots"
+            widget: "object"
+            fields:
+              - { label: "Hero Portrait", name: "heroPortrait", widget: "object", fields: [{ label: "Image", name: "file", widget: "image" }, { label: "Alt Text", name: "alt", widget: "string" }] }
+              - { label: "About Polyhedron Visual", name: "aboutPolyhedron", widget: "object", fields: [{ label: "Image", name: "file", widget: "image" }, { label: "Alt Text", name: "alt", widget: "string" }] }
+              - { label: "About Inline Hang Tag", name: "aboutInlineHangTag", widget: "object", fields: [{ label: "Image", name: "file", widget: "image" }, { label: "Alt Text", name: "alt", widget: "string" }] }
+              - { label: "About Inline Excel", name: "aboutInlineExcel", widget: "object", fields: [{ label: "Image", name: "file", widget: "image" }, { label: "Alt Text", name: "alt", widget: "string" }] }
+              - { label: "Service 01: Graphic Design", name: "serviceGraphicDesign", widget: "object", fields: [{ label: "Image", name: "file", widget: "image" }, { label: "Alt Text", name: "alt", widget: "string" }] }
+              - { label: "Service 02: Garments Accessories", name: "serviceGarmentsAccessories", widget: "object", fields: [{ label: "Image", name: "file", widget: "image" }, { label: "Alt Text", name: "alt", widget: "string" }] }
+              - { label: "Service 03: Excel & Automation", name: "serviceExcelAutomation", widget: "object", fields: [{ label: "Image", name: "file", widget: "image" }, { label: "Alt Text", name: "alt", widget: "string" }] }
+              - { label: "Service 04: InDesign Automation", name: "serviceInDesignAutomation", widget: "object", fields: [{ label: "Image", name: "file", widget: "image" }, { label: "Alt Text", name: "alt", widget: "string" }] }
+              - { label: "Service 05: Pre-press & Print", name: "servicePrepressProduction", widget: "object", fields: [{ label: "Image", name: "file", widget: "image" }, { label: "Alt Text", name: "alt", widget: "string" }] }
+              - { label: "Work 01: Hang Tag System", name: "workHangTag", widget: "object", fields: [{ label: "Image", name: "file", widget: "image" }, { label: "Alt Text", name: "alt", widget: "string" }] }
+              - { label: "Work 02: Care & Woven Label", name: "workCareLabel", widget: "object", fields: [{ label: "Image", name: "file", widget: "image" }, { label: "Alt Text", name: "alt", widget: "string" }] }
+              - { label: "Work 03: Barcode & QR Batch", name: "workBarcode", widget: "object", fields: [{ label: "Image", name: "file", widget: "image" }, { label: "Alt Text", name: "alt", widget: "string" }] }
+              - { label: "Work 04: Price Tag & Carton Set", name: "workPriceCarton", widget: "object", fields: [{ label: "Image", name: "file", widget: "image" }, { label: "Alt Text", name: "alt", widget: "string" }] }
+              - { label: "Gallery: Care Label ISO", name: "galleryCareLabelIso", widget: "object", fields: [{ label: "Image", name: "file", widget: "image" }, { label: "Alt Text", name: "alt", widget: "string" }] }
+              - { label: "Gallery: Price Tag Grid", name: "galleryPriceTagGrid", widget: "object", fields: [{ label: "Image", name: "file", widget: "image" }, { label: "Alt Text", name: "alt", widget: "string" }] }
+              - { label: "Gallery: Barcode Roll", name: "galleryBarcodeRoll", widget: "object", fields: [{ label: "Image", name: "file", widget: "image" }, { label: "Alt Text", name: "alt", widget: "string" }] }
+              - { label: "Gallery: Carton Stickers", name: "galleryCartonStickers", widget: "object", fields: [{ label: "Image", name: "file", widget: "image" }, { label: "Alt Text", name: "alt", widget: "string" }] }
+              - { label: "Journal: Bengali Excel Training", name: "journalBengaliExcel", widget: "object", fields: [{ label: "Image", name: "file", widget: "image" }, { label: "Alt Text", name: "alt", widget: "string" }] }
+
+  - name: "servicesAndFaq"
+    label: "Services & FAQ"
+    files:
+      - name: "services"
+        label: "Service Landing Pages & Accordion"
+        file: "content/services.json"
+        fields:
+          - label: "Services List"
+            name: "items"
+            widget: "list"
+            fields:
+              - { label: "Number (e.g. 01)", name: "number", widget: "string" }
+              - { label: "URL Slug", name: "slug", widget: "string" }
+              - { label: "Service Title", name: "title", widget: "string" }
+              - { label: "SEO Title", name: "seoTitle", widget: "string" }
+              - { label: "SEO Description", name: "seoDescription", widget: "text" }
+              - { label: "Landing Page Headline", name: "heroHeadline", widget: "string" }
+              - { label: "Tags", name: "tags", widget: "list", field: { label: "Tag", name: "tag", widget: "string" } }
+              - { label: "Timeline", name: "timeline", widget: "string" }
+              - { label: "Image Slot Key", name: "imageSlot", widget: "string" }
+              - { label: "Short Summary", name: "summary", widget: "text" }
+              - { label: "Deliverables", name: "deliverables", widget: "list", field: { label: "Item", name: "item", widget: "string" } }
+              - { label: "Workflow Details", name: "workflowDetails", widget: "text" }
+              - label: "Service FAQ"
+                name: "faq"
+                widget: "list"
+                fields:
+                  - { label: "Question", name: "q", widget: "string" }
+                  - { label: "Answer", name: "a", widget: "text" }
+
+      - name: "faq"
+        label: "Main FAQ Section"
+        file: "content/faq.json"
+        fields:
+          - label: "FAQ Questions"
+            name: "items"
+            widget: "list"
+            fields:
+              - { label: "Question", name: "question", widget: "string" }
+              - { label: "Answer", name: "answer", widget: "text" }
+
+  - name: "editorial"
+    label: "Journal Posts & Custom Pages"
+    files:
+      - name: "journal"
+        label: "Journal / Bengali Excel Lessons"
+        file: "content/journal.json"
+        fields:
+          - label: "Posts"
+            name: "posts"
+            widget: "list"
+            summary: "{{fields.number}} — {{fields.title}} ({{fields.status}})"
+            fields:
+              - { label: "Number", name: "number", widget: "string", default: "06" }
+              - { label: "Slug (URL path under /journal/)", name: "slug", widget: "string" }
+              - { label: "Category", name: "category", widget: "select", options: ["Design", "Tech", "Strategy", "Culture"], default: "Tech" }
+              - { label: "Article Title", name: "title", widget: "string" }
+              - { label: "SEO Title", name: "seoTitle", widget: "string", required: false }
+              - { label: "SEO Description", name: "seoDescription", widget: "text", required: false }
+              - { label: "Publish Date (e.g. Dec 2026)", name: "date", widget: "string" }
+              - { label: "Read Time", name: "readTime", widget: "string", default: "5 min read" }
+              - { label: "Short Card Caption", name: "caption", widget: "text" }
+              - { label: "Hero Image (Upload or Select)", name: "image", widget: "image", required: false }
+              - { label: "Hero Image Alt Text", name: "alt", widget: "string", required: false }
+              - { label: "Fallback Image Slot Key", name: "imageSlot", widget: "string", default: "journalBengaliExcel" }
+              - { label: "Status", name: "status", widget: "select", options: ["published", "draft"], default: "published" }
+              - { label: "CTA Button Label", name: "ctaLabel", widget: "string", default: "Discuss This Topic" }
+              - { label: "Article Body", name: "body", widget: "markdown" }
+              - label: "Article FAQ"
+                name: "faq"
+                widget: "list"
+                required: false
+                fields:
+                  - { label: "Question", name: "q", widget: "string" }
+                  - { label: "Answer", name: "a", widget: "text" }
+
+      - name: "pages"
+        label: "Custom Pages (Publish / Draft / Menu Toggle)"
+        file: "content/pages.json"
+        fields:
+          - label: "Custom Pages"
+            name: "pages"
+            widget: "list"
+            summary: "{{fields.title}} (/{{fields.slug}}) — {{fields.status}}"
+            fields:
+              - { label: "Page Title", name: "title", widget: "string" }
+              - { label: "URL Slug (e.g. buyer-trim-checklist)", name: "slug", widget: "string" }
+              - { label: "SEO Title", name: "seoTitle", widget: "string" }
+              - { label: "SEO Description", name: "seoDescription", widget: "text" }
+              - { label: "Hero Image (Upload or Select)", name: "heroImage", widget: "image", required: false }
+              - { label: "Hero Image Alt Text", name: "heroAlt", widget: "string", required: false }
+              - { label: "Fallback Hero Image Slot Key", name: "heroImageSlot", widget: "string", default: "workPriceCarton" }
+              - { label: "Status", name: "status", widget: "select", options: ["published", "draft"], default: "published" }
+              - { label: "Show in Navigation Menu?", name: "showInMenu", widget: "boolean", default: true }
+              - { label: "CTA Button Label", name: "ctaLabel", widget: "string", default: "Start a project" }
+              - { label: "Page Body", name: "body", widget: "markdown" }
+              - label: "Page FAQ"
+                name: "faq"
+                widget: "list"
+                required: false
+                fields:
+                  - { label: "Question", name: "q", widget: "string" }
+                  - { label: "Answer", name: "a", widget: "text" }

@@ -1,0 +1,334 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const rootDir = path.resolve(__dirname, '..');
+const distDir = path.join(rootDir, 'dist');
+const contentDir = path.join(rootDir, 'content');
+
+function readJson(filename) {
+  return JSON.parse(fs.readFileSync(path.join(contentDir, filename), 'utf8'));
+}
+
+function escapeHtml(str = '') {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function escapeXml(str = '') {
+  return escapeHtml(str).replace(/'/g, '&apos;');
+}
+
+const seo = readJson('seo.json');
+const images = readJson('images.json').slots;
+const services = readJson('services.json').items;
+const faq = readJson('faq.json').items;
+const journal = readJson('journal.json').posts.filter((p) => p.status !== 'draft');
+const pages = readJson('pages.json').pages.filter((p) => p.status !== 'draft');
+
+const baseUrl = (seo.canonicalBaseUrl || 'https://emonhowlader.pages.dev').replace(/\/+$/, '');
+const distIndexPath = path.join(distDir, 'index.html');
+
+if (!fs.existsSync(distIndexPath)) {
+  console.error('postbuild-seo: dist/index.html not found. Run vite build first.');
+  process.exit(1);
+}
+
+const baseHtml = fs.readFileSync(distIndexPath, 'utf8');
+
+function buildJsonLd(canonicalUrl, extraFaq = []) {
+  const faqEntities = [
+    ...extraFaq.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+    ...faq.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer },
+    })),
+  ];
+
+  return JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Person',
+        name: seo.ownerName,
+        jobTitle: `${seo.role} — Garments Accessories Design & Automation`,
+        email: `mailto:${seo.email}`,
+        url: canonicalUrl,
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Dhaka',
+          addressRegion: 'Dhaka & Gazipur',
+          addressCountry: 'BD',
+        },
+        knowsAbout: [
+          'Garments Accessories Design',
+          'Hang Tag Design',
+          'Woven & Care Label Design',
+          'Excel to InDesign Data Merge',
+          'Barcode & QR Variable Data',
+          'Pre-press Print Production',
+        ],
+      },
+      {
+        '@type': 'ProfessionalService',
+        name: seo.siteName,
+        url: baseUrl,
+        email: seo.email,
+        areaServed: ['Dhaka', 'Gazipur', 'Bangladesh', 'Global Apparel Buyers'],
+        description: seo.metaDescription,
+        founder: { '@type': 'Person', name: seo.ownerName },
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: faqEntities,
+      },
+    ],
+  });
+}
+
+function renderHtmlPage({ routePath, title, description, ogImage, extraFaq = [], bodyHtml = '' }) {
+  const cleanPath = routePath === '/' ? '/' : routePath.replace(/\/+$/, '');
+  const canonicalUrl = `${baseUrl}${cleanPath}`;
+  const fullImage = ogImage.startsWith('http') ? ogImage : `${baseUrl}${ogImage}`;
+
+  const seoHeadBlock = `
+    <title>${escapeHtml(title)}</title>
+    <meta name="description" content="${escapeHtml(description)}" />
+    <meta name="keywords" content="${escapeHtml(seo.keywords)}" />
+    <link rel="canonical" href="${escapeHtml(canonicalUrl)}" />
+    <meta property="og:title" content="${escapeHtml(title)}" />
+    <meta property="og:description" content="${escapeHtml(description)}" />
+    <meta property="og:image" content="${escapeHtml(fullImage)}" />
+    <meta property="og:url" content="${escapeHtml(canonicalUrl)}" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="${escapeHtml(title)}" />
+    <meta name="twitter:description" content="${escapeHtml(description)}" />
+    <meta name="twitter:image" content="${escapeHtml(fullImage)}" />
+    <script type="application/ld+json" data-dynamic-seo="true">${buildJsonLd(canonicalUrl, extraFaq)}</script>
+  `;
+
+  // Strip initial placeholder SEO tags before replacing with route-specific head tags
+  let html = baseHtml
+    .replace(/<title>[\s\S]*?<\/title>/i, '')
+    .replace(/<meta[^>]+name=["'](description|keywords|twitter:card|twitter:title|twitter:description|twitter:image)["'][^>]*>/gi, '')
+    .replace(/<meta[^>]+property=["'](og:title|og:description|og:image|og:url|og:type)["'][^>]*>/gi, '')
+    .replace(/<link[^>]+rel=["']canonical["'][^>]*>/gi, '')
+    .replace('<head>', `<head>\n${seoHeadBlock}`);
+
+  // Provide clean semantic HTML inside #root for crawlers before React mounts
+  if (bodyHtml) {
+    html = html.replace('<div id="root"></div>', `<div id="root">${bodyHtml}</div>`);
+  }
+  return html;
+}
+
+function writeRouteFile(routePath, html) {
+  if (routePath === '/') {
+    fs.writeFileSync(distIndexPath, html, 'utf8');
+    return;
+  }
+  const relDir = routePath.replace(/^\/+/, '').replace(/\/+$/, '');
+  const outDir = path.join(distDir, relDir);
+  fs.mkdirSync(outDir, { recursive: true });
+  fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf8');
+}
+
+const navLinksHtml = `
+  <nav aria-label="Services and Guides">
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/faq">FAQ</a></li>
+      ${services.map((s) => `<li><a href="/services/${escapeHtml(s.slug)}">${escapeHtml(s.title)}</a></li>`).join('\n')}
+      ${journal.map((p) => `<li><a href="/journal/${escapeHtml(p.slug)}">${escapeHtml(p.title)}</a></li>`).join('\n')}
+      ${pages.map((p) => `<li><a href="/${escapeHtml(p.slug)}">${escapeHtml(p.title)}</a></li>`).join('\n')}
+    </ul>
+  </nav>
+`;
+
+const routes = [];
+
+// 1. Homepage (dist/index.html)
+const homeFallback = `
+  <main data-prerender="seo-fallback">
+    <h1>${escapeHtml(seo.ownerName)} — ${escapeHtml(seo.role)} with 18+ Years in Bangladesh</h1>
+    <p>${escapeHtml(seo.metaDescription)}</p>
+    <section>
+      <h2>Services for Garment &amp; Accessories Factories in Dhaka and Gazipur</h2>
+      ${services
+        .map(
+          (s) =>
+            `<article><h3><a href="/services/${escapeHtml(s.slug)}">${escapeHtml(s.title)}</a></h3><p>${escapeHtml(s.summary)}</p></article>`
+        )
+        .join('\n')}
+    </section>
+    <section>
+      <h2>Frequently Asked Questions</h2>
+      ${faq.map((f) => `<article><h3>${escapeHtml(f.question)}</h3><p>${escapeHtml(f.answer)}</p></article>`).join('\n')}
+    </section>
+    ${navLinksHtml}
+  </main>
+`;
+writeRouteFile(
+  '/',
+  renderHtmlPage({
+    routePath: '/',
+    title: seo.defaultTitle,
+    description: seo.metaDescription,
+    ogImage: seo.ogImage,
+    bodyHtml: homeFallback,
+  })
+);
+routes.push({ path: '/', priority: '1.0', changefreq: 'weekly' });
+
+// 2. Standalone /faq page
+const faqFallback = `
+  <main data-prerender="seo-fallback">
+    <h1>Garments Accessories Design &amp; InDesign Automation FAQ</h1>
+    <p>Answers on hang tags, woven labels, care labels, barcode &amp; QR labels, Excel to InDesign data merge, and pre-press printing in Bangladesh.</p>
+    ${faq.map((f) => `<article><h2>${escapeHtml(f.question)}</h2><p>${escapeHtml(f.answer)}</p></article>`).join('\n')}
+    ${navLinksHtml}
+  </main>
+`;
+writeRouteFile(
+  '/faq',
+  renderHtmlPage({
+    routePath: '/faq',
+    title: `FAQ — Garments Accessories Design & InDesign Automation | ${seo.ownerName}`,
+    description:
+      'Frequently asked questions on hang tag, woven label, care label, barcode/QR variable data, Excel to InDesign data merge, and pre-press printing in Bangladesh.',
+    ogImage: seo.ogImage,
+    bodyHtml: faqFallback,
+  })
+);
+routes.push({ path: '/faq', priority: '0.8', changefreq: 'monthly' });
+
+// 3. Dedicated Service Landing Pages (/services/:slug)
+for (const s of services) {
+  const imgEntry = images[s.imageSlot] || { file: seo.ogImage, alt: s.title };
+  const routePath = `/services/${s.slug}`;
+  const serviceFallback = `
+    <main data-prerender="seo-fallback">
+      <h1>${escapeHtml(s.heroHeadline || s.title)}</h1>
+      <p>${escapeHtml(s.summary)}</p>
+      <p>${escapeHtml(s.workflowDetails)}</p>
+      <ul>${(s.deliverables || []).map((d) => `<li>${escapeHtml(d)}</li>`).join('')}</ul>
+      ${(s.faq || []).map((f) => `<article><h2>${escapeHtml(f.q)}</h2><p>${escapeHtml(f.a)}</p></article>`).join('')}
+      ${navLinksHtml}
+    </main>
+  `;
+  writeRouteFile(
+    routePath,
+    renderHtmlPage({
+      routePath,
+      title: s.seoTitle || `${s.title} | ${seo.ownerName}`,
+      description: s.seoDescription || s.summary,
+      ogImage: imgEntry.file,
+      extraFaq: s.faq || [],
+      bodyHtml: serviceFallback,
+    })
+  );
+  routes.push({ path: routePath, priority: '0.9', changefreq: 'monthly' });
+}
+
+// 4. Published Journal Articles (/journal/:slug)
+for (const post of journal) {
+  const imgEntry = post.image
+    ? { file: post.image }
+    : images[post.imageSlot] || { file: seo.ogImage };
+  const routePath = `/journal/${post.slug}`;
+  const postFallback = `
+    <main data-prerender="seo-fallback">
+      <h1>${escapeHtml(post.title)}</h1>
+      <p>${escapeHtml(post.seoDescription || post.caption)}</p>
+      <div>${String(post.body || '')
+        .split(/\n\s*\n/)
+        .map((p) => `<p>${escapeHtml(p)}</p>`)
+        .join('')}</div>
+      ${navLinksHtml}
+    </main>
+  `;
+  writeRouteFile(
+    routePath,
+    renderHtmlPage({
+      routePath,
+      title: post.seoTitle || post.title,
+      description: post.seoDescription || post.caption,
+      ogImage: imgEntry.file,
+      extraFaq: post.faq || [],
+      bodyHtml: postFallback,
+    })
+  );
+  routes.push({ path: routePath, priority: '0.75', changefreq: 'monthly' });
+}
+
+// 5. Published Custom CMS Pages (/:slug)
+for (const p of pages) {
+  const imgEntry = p.heroImage
+    ? { file: p.heroImage }
+    : images[p.heroImageSlot] || { file: seo.ogImage };
+  const routePath = `/${p.slug}`;
+  const pageFallback = `
+    <main data-prerender="seo-fallback">
+      <h1>${escapeHtml(p.title)}</h1>
+      <p>${escapeHtml(p.seoDescription || '')}</p>
+      <div>${String(p.body || '')
+        .split(/\n\s*\n/)
+        .map((para) => `<p>${escapeHtml(para)}</p>`)
+        .join('')}</div>
+      ${navLinksHtml}
+    </main>
+  `;
+  writeRouteFile(
+    routePath,
+    renderHtmlPage({
+      routePath,
+      title: p.seoTitle || p.title,
+      description: p.seoDescription || seo.metaDescription,
+      ogImage: imgEntry.file,
+      extraFaq: p.faq || [],
+      bodyHtml: pageFallback,
+    })
+  );
+  routes.push({ path: routePath, priority: '0.8', changefreq: 'monthly' });
+}
+
+// Generate dynamic dist/robots.txt & dist/sitemap.xml
+const robotsTxt = `User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+Sitemap: ${baseUrl}/sitemap.xml
+`;
+fs.writeFileSync(path.join(distDir, 'robots.txt'), robotsTxt, 'utf8');
+
+const today = new Date().toISOString().split('T')[0];
+const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${routes
+  .map(
+    (r) => `  <url>
+    <loc>${escapeXml(`${baseUrl}${r.path}`)}</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>${r.changefreq}</changefreq>
+    <priority>${r.priority}</priority>
+  </url>`
+  )
+  .join('\n')}
+</urlset>
+`;
+fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf8');
+
+console.log(
+  `postbuild-seo: Pre-rendered ${routes.length} routes, dist/sitemap.xml, and dist/robots.txt for ${baseUrl}`
+);

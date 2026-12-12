@@ -1,0 +1,205 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-canvas: #06142b;
+  --color-surface: #091c3e;
+  --color-surface-elevated: #0e2652;
+  --color-accent: #2563eb;
+  --color-accent-cyan: #22d3ee;
+}
+
+@layer base {
+  html {
+    background-color: #06142b;
+    color: #f4f7fc;
+    font-family: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  }
+
+  .font-serif {
+    font-family: "Playfair Display", Georgia, serif;
+  }
+
+  .font-mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+}
+
+/* Custom cursor active on fine pointers */
+@media (pointer: fine) and (min-width: 1024px) {
+  body.custom-cursor-active,
+  body.custom-cursor-active a,
+  body.custom-cursor-active button {
+    cursor: none !important;
+  }
+}
+
+/* Outlined giant cyan marquee typography */
+.text-stroke-cyan {
+  color: transparent;
+  -webkit-text-stroke: 1.6px rgba(56, 189, 248, 0.65);
+}
+
+/* Process card hollow outlined big numbers */
+.process-num-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(148, 163, 184, 0.3);
+  transition: -webkit-text-stroke-color 220ms ease;
+}
+
+.group:hover .process-num-outline {
+  -webkit-text-stroke-color: #22d3ee;
+}
+
+/* 3D card flip helpers */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-scroll-reverse {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-dot {
+  0% {
+    transform: rotate(0deg) translateX(132px) rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg) translateX(132px) rotate(-360deg);
+  }
+}
+
+@keyframes smoke-drift-a {
+  0% {
+    transform: translate3d(-6%, -4%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(8%, 6%, 0) scale(1.14);
+  }
+  100% {
+    transform: translate3d(-6%, -4%, 0) scale(1);
+  }
+}
+
+@keyframes smoke-drift-b {
+  0% {
+    transform: translate3d(6%, 4%, 0) scale(1.06);
+  }
+  50% {
+    transform: translate3d(-8%, -6%, 0) scale(0.95);
+  }
+  100% {
+    transform: translate3d(6%, 4%, 0) scale(1.06);
+  }
+}
+
+@keyframes smoke-drift-c {
+  0% {
+    transform: translate3d(0%, 6%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-6%, -6%, 0) scale(1.15);
+  }
+  100% {
+    transform: translate3d(0%, 6%, 0) scale(1);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee-reverse {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll-reverse 36s linear infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 24s linear infinite;
+}
+
+.animate-spin-arrow {
+  animation: spin-slow 7s linear infinite;
+}
+
+.animate-orbit-dot {
+  animation: orbit-dot 12s linear infinite;
+}
+
+.animate-smoke-a {
+  animation: smoke-drift-a 20s ease-in-out infinite;
+}
+
+.animate-smoke-b {
+  animation: smoke-drift-b 26s ease-in-out infinite;
+}
+
+.animate-smoke-c {
+  animation: smoke-drift-c 18s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-marquee-reverse,
+  .animate-spin-slow,
+  .animate-orbit-dot,
+  .animate-smoke-a,
+  .animate-smoke-b,
+  .animate-smoke-c {
+    animation: none;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

@@ -1,0 +1,21 @@
+{
+  "pages": [
+    {
+      "title": "Bangladesh Apparel Trim Pre-Press Guide",
+      "slug": "bangladesh-apparel-trim-prepress-guide",
+      "seoTitle": "Bangladesh Garments Accessories Pre-Press Guide | Emon Howlader",
+      "seoDescription": "Essential pre-press guidelines for hang tags, woven labels, care labels, photo inlays, polybag warnings, and carton stickers in Dhaka and Gazipur.",
+      "heroImageSlot": "workPriceCarton",
+      "status": "published",
+      "showInMenu": true,
+      "ctaLabel": "Discuss Pre-Press Spec",
+      "body": "Production teams in Dhaka and Gazipur handle tight factory lead times across offset hang tags, rotary satin care labels, high-density woven neck labels, and thermal barcode stickers.\n\nEvery layout requires verified die-line clearances, foil knockouts, clean UTF-8 CSV data merges, and PDF/X-4 Acrobat preflight passes before hitting the press.\n\nUse this reference guide alongside my dedicated Service Landing Pages and Bengali Excel lessons to keep bulk label runs error-free from buyer PO receipt to final carton dispatch.",
+      "faq": [
+        {
+          "q": "Can I create more pages like this from the /admin dashboard?",
+          "a": "Yes! Inside /admin -> Custom Pages, you can add unlimited published or draft pages and toggle menu visibility without editing code."
+        }
+      ]
+    }
+  ]
+}

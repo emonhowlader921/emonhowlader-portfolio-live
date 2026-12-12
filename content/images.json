@@ -1,0 +1,76 @@
+{
+  "slots": {
+    "heroPortrait": {
+      "file": "/images/emon-howlader-portrait.jpg",
+      "alt": "Emon Howlader — Senior Graphic Designer specializing in garments accessories design and InDesign automation in Bangladesh"
+    },
+    "aboutPolyhedron": {
+      "file": "/images/about-polyhedron-wireframe.png",
+      "alt": "3D blue geometric polyhedron inside wireframe orbit sphere representing structured garment automation systems"
+    },
+    "aboutInlineHangTag": {
+      "file": "/images/gallery-hang-tag-foil.jpg",
+      "alt": "Garment hang tag and metallic trim artwork sample"
+    },
+    "aboutInlineExcel": {
+      "file": "/images/service-excel-automation.jpg",
+      "alt": "Excel to InDesign data merge spreadsheet workflow"
+    },
+    "serviceGraphicDesign": {
+      "file": "/images/service-garments-accessories.jpg",
+      "alt": "Garments accessories design Pantone specs, main label, and neck label technical vector proofs"
+    },
+    "serviceGarmentsAccessories": {
+      "file": "/images/gallery-hang-tag-foil.jpg",
+      "alt": "Custom hang tag, woven label, care label, and size label production proofs with eyelets and cords"
+    },
+    "serviceExcelAutomation": {
+      "file": "/images/service-excel-automation.jpg",
+      "alt": "Advanced Microsoft Excel workbook cleaning garment factory PO data for automated label production"
+    },
+    "serviceInDesignAutomation": {
+      "file": "/images/service-indesign-workflow.jpg",
+      "alt": "Excel to InDesign data merge bulk label layout running variable data barcode and care label proofs"
+    },
+    "servicePrepressProduction": {
+      "file": "/images/service-prepress-production.jpg",
+      "alt": "Pre-press Acrobat PDF/X-4 preflighting and thermal barcode label calibration with brass print loupe"
+    },
+    "workHangTag": {
+      "file": "/images/work-hang-tag-system.webp",
+      "alt": "Die-cut apparel hang tag system with metallic foil, photo inlay, and barcode variable data"
+    },
+    "workCareLabel": {
+      "file": "/images/work-care-label-automation.webp",
+      "alt": "Woven label and satin care label compliance layout with ISO symbols, size label, and QR label"
+    },
+    "workBarcode": {
+      "file": "/images/work-barcode-sticker-batch.webp",
+      "alt": "Barcode label, QR label, and GS1 variable data sticker batch sheets for thermal and offset printing"
+    },
+    "workPriceCarton": {
+      "file": "/images/work-price-tag-carton-set.webp",
+      "alt": "Retail price tag, carton sticker, polybag marking, and bulk gang-run label export set"
+    },
+    "galleryCareLabelIso": {
+      "file": "/images/gallery-care-label-iso.jpg",
+      "alt": "ISO 3758 satin care label and woven neck label wash glyph set"
+    },
+    "galleryPriceTagGrid": {
+      "file": "/images/gallery-price-tag-grid.jpg",
+      "alt": "Multi-currency retail price tag and size label sheet"
+    },
+    "galleryBarcodeRoll": {
+      "file": "/images/gallery-barcode-roll.jpg",
+      "alt": "Thermal 300 DPI barcode sticker roll and GS1 Data Matrix labels"
+    },
+    "galleryCartonStickers": {
+      "file": "/images/gallery-carton-stickers.jpg",
+      "alt": "Export garment carton sticker and polybag size-ratio layout"
+    },
+    "journalBengaliExcel": {
+      "file": "/images/journal-bengali-excel-training.jpg",
+      "alt": "Bengali Excel automation training notes and laptop formula guide for garments accessories designers"
+    }
+  }
+}

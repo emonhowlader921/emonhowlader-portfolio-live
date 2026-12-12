@@ -1,0 +1,28 @@
+{
+  "items": [
+    {
+      "question": "What garments accessories items do you design and prepare for production?",
+      "answer": "I design and prepare production files for hang tags, woven labels, care labels, size labels, main labels, neck labels, price tags, barcode labels, QR labels, photo inlays, polybag warning prints, and export carton stickers—calibrated to international buyer specifications."
+    },
+    {
+      "question": "How does Excel to InDesign data merge save time for garment & accessories factories?",
+      "answer": "Instead of manually copying hundreds of SKUs, colors, size breakdowns, and prices one by one, I normalize your PO spreadsheet in Excel and run automated InDesign data merge to generate verified bulk label layouts in minutes with zero manual retyping errors."
+    },
+    {
+      "question": "Can you automate variable data barcodes, QR labels, and carton stickers?",
+      "answer": "Yes. I build Excel check-digit and formatting formulas linked directly to InDesign Data Merge and variable-data barcode generators for EAN-13, UPC-A, Code 128, QR labels, and GS1 carton markings."
+    },
+    {
+      "question": "Do you support factories in Dhaka, Gazipur, and across Bangladesh?",
+      "answer": "Yes. Based in Dhaka with 18+ years of industry experience, I work directly with garment factories, accessories factories, buying houses, and export print houses across Dhaka, Gazipur, Chattogram, and global apparel clients."
+    },
+    {
+      "question": "What is included in your pre-press verification before offset or thermal printing?",
+      "answer": "Every batch goes through Acrobat PDF/X preflight checks covering bleed tolerances, spot Pantone & metallic foil plates, ink trapping, rich-black overprints, ISO wash symbol clarity, and 203/300 DPI thermal quiet-zone verification."
+    },
+    {
+      "question": "Do you teach Bengali Excel automation workflows for designers?",
+      "answer": "Yes. I share practical Bengali Excel lessons covering lookup matrices, PO cleansing formulas, check-digit validation, and CSV preparation tailored specifically for garments accessories designers and merchandisers."
+    }
+  ]
+}
