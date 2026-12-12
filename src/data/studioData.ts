@@ -79,7 +79,7 @@ export const ABOUT_PRINCIPLES = [
 ];
 
 export const ABOUT_STATS = [
-  { value: 18, suffix: '+', label: 'Years Experience' },
+  { value: 19, suffix: '+', label: 'Years Experience' },
   { value: 5, suffix: '', label: 'Core Disciplines' },
 ];
 
