@@ -1,22 +1,17 @@
 {
   "items": [
     {
+      "timeline": "1–3 Days",
+      "workflowDetails": "Every graphic asset is engineered from scratch in vector paths with exact trim clearances, Pantone coated/uncoated swatch references, and clean trap tolerances tailored for offset, satin, and woven factory presses across Dhaka and Gazipur.",
+      "summary": "High-impact visual identity, main label, neck label, photo inlay, and sharp typographic systems built in Adobe Illustrator and Photoshop for garment accessories and apparel export lines.",
       "number": "01",
       "slug": "graphic-design",
-      "title": "Graphic Design",
-      "seoTitle": "Garment Graphic Design & Trim Branding in Bangladesh | Emon Howlader",
-      "seoDescription": "Senior Graphic Designer with 18+ years in Dhaka & Gazipur crafting brand artwork, Pantone separations, main labels, neck labels, and photo inlays for garment accessories.",
       "heroHeadline": "Brand Artwork, Main Labels & Visual Print Systems",
-      "tags": ["Illustrator Art", "Pantone Specs", "Main & Neck Labels"],
-      "timeline": "1–3 Days",
-      "imageSlot": "serviceGraphicDesign",
-      "summary": "High-impact visual identity, main label, neck label, photo inlay, and sharp typographic systems built in Adobe Illustrator and Photoshop for garment accessories and apparel export lines.",
       "deliverables": [
         "Brand artwork, typography hierarchies & photo inlay layouts",
         "Spot Pantone, metallic foil & embossing plate separations",
         "Main label, neck label & seasonal trim visual direction"
       ],
-      "workflowDetails": "Every graphic asset is engineered from scratch in vector paths with exact trim clearances, Pantone coated/uncoated swatch references, and clean trap tolerances tailored for offset, satin, and woven factory presses across Dhaka and Gazipur.",
       "faq": [
         {
           "q": "Do you prepare production-ready Pantone & foil plates for accessories factories?",
@@ -26,25 +21,29 @@
           "q": "Can you design photo inlays and brand header cards for retail packaging?",
           "a": "Yes. I handle retouching in Photoshop and build die-cut photo inlay and header cards ready for offset printing."
         }
-      ]
+      ],
+      "title": "Graphic Design",
+      "tags": [
+        "Illustrator Art",
+        "Pantone Specs",
+        "Main & Neck Labels"
+      ],
+      "imageSlot": "serviceGraphicDesign",
+      "seoTitle": "Garment Graphic Design & Trim Branding in Bangladesh | Emon Howlader",
+      "seoDescription": "Senior Graphic Designer with 19+ years in Dhaka & Gazipur crafting brand artwork, Pantone separations, main labels, neck labels, and photo inlays for garment accessories."
     },
     {
+      "timeline": "1–2 Days",
+      "workflowDetails": "Built from 19+ years working alongside export garment factories and trim suppliers in Bangladesh, every artwork obeys buyer trim manuals, international ISO 3758 care symbol legibility, and barcode quiet-zone standards.",
+      "summary": "Complete production artwork for woven labels, printed hang tags, ISO care labels, size labels, main labels, neck labels, barcode labels, QR labels, polybag prints, and export carton stickers.",
       "number": "02",
       "slug": "garments-accessories-design",
-      "title": "Garments Accessories Design",
-      "seoTitle": "Garments Accessories Design | Hang Tag, Woven, Care & Size Label Designer in Bangladesh",
-      "seoDescription": "Complete garments accessories design in Dhaka & Gazipur: hang tag, woven label, care label, size label, neck label, main label, carton sticker, and polybag print artwork.",
       "heroHeadline": "Hang Tag, Woven Label, Care Label & Carton Systems",
-      "tags": ["Hang Tags", "Care & Woven Labels", "Carton & Polybag"],
-      "timeline": "1–2 Days",
-      "imageSlot": "serviceGarmentsAccessories",
-      "summary": "Complete production artwork for woven labels, printed hang tags, ISO care labels, size labels, main labels, neck labels, barcode labels, QR labels, polybag prints, and export carton stickers.",
       "deliverables": [
         "Custom hang tag die-lines, photo inlays & eyelet clearances",
         "Multi-language care label, size label, main & neck label layouts",
         "Buyer-compliant polybag warnings & export carton sticker specs"
       ],
-      "workflowDetails": "Built from 18+ years working alongside export garment factories and trim suppliers in Bangladesh, every artwork obeys buyer trim manuals, international ISO 3758 care symbol legibility, and barcode quiet-zone standards.",
       "faq": [
         {
           "q": "Which garments accessories items do you cover?",
@@ -54,25 +53,29 @@
           "q": "Do you work with both garment factories and accessories factories in Dhaka and Gazipur?",
           "a": "Yes. I collaborate directly with merchandisers, sourcing teams, and accessories printers across Dhaka, Gazipur, Chattogram, and international buying houses."
         }
-      ]
+      ],
+      "title": "Garments Accessories Design",
+      "tags": [
+        "Hang Tags",
+        "Care & Woven Labels",
+        "Carton & Polybag"
+      ],
+      "imageSlot": "serviceGarmentsAccessories",
+      "seoTitle": "Garments Accessories Design | Hang Tag, Woven, Care & Size Label Designer in Bangladesh",
+      "seoDescription": "Complete garments accessories design in Dhaka & Gazipur: hang tag, woven label, care label, size label, neck label, main label, carton sticker, and polybag print artwork."
     },
     {
+      "timeline": "3–6 Hours",
+      "workflowDetails": "Instead of slow manual retyping that causes costly press mistakes, I build reusable Excel logic (XLOOKUP, INDEX-MATCH, TEXTJOIN, EAN-13 check-digit validation) tailored to apparel PO sheets—and teach designers in clear Bengali.",
+      "summary": "Custom Microsoft Excel workbooks using lookup, validation, and dynamic text formulas that normalize complex apparel PO size-color breakdowns and SKU quantities in seconds.",
       "number": "03",
       "slug": "excel-automation",
-      "title": "Excel & Automation",
-      "seoTitle": "Excel PO Automation & Bengali Excel Training | Emon Howlader Bangladesh",
-      "seoDescription": "Advanced Excel automation converting raw garment factory PO sheets into clean CSV feeds for InDesign data merge, plus practical Bengali Excel training.",
       "heroHeadline": "Advanced Excel Formulas & Factory PO Data Cleansing",
-      "tags": ["Advanced Formulas", "PO Cleansing", "Lookup Matrices"],
-      "timeline": "3–6 Hours",
-      "imageSlot": "serviceExcelAutomation",
-      "summary": "Custom Microsoft Excel workbooks using lookup, validation, and dynamic text formulas that normalize complex apparel PO size-color breakdowns and SKU quantities in seconds.",
       "deliverables": [
         "Dynamic SKU, size-label & fiber-composition formula workbooks",
         "Automated duplicate, check-digit & character-limit checks",
         "One-click UTF-8 CSV feeds structured for InDesign data merge"
       ],
-      "workflowDetails": "Instead of slow manual retyping that causes costly press mistakes, I build reusable Excel logic (XLOOKUP, INDEX-MATCH, TEXTJOIN, EAN-13 check-digit validation) tailored to apparel PO sheets—and teach designers in clear Bengali.",
       "faq": [
         {
           "q": "Can my messy buyer PO spreadsheet be converted automatically for labels?",
@@ -82,25 +85,29 @@
           "q": "Do you offer Bengali Excel training for accessories designers?",
           "a": "Yes. Through my Bengali Excel lessons and studio workshops, I teach practical automation formulas step-by-step."
         }
-      ]
+      ],
+      "title": "Excel & Automation",
+      "tags": [
+        "Advanced Formulas",
+        "PO Cleansing",
+        "Lookup Matrices"
+      ],
+      "imageSlot": "serviceExcelAutomation",
+      "seoTitle": "Excel PO Automation & Bengali Excel Training | Emon Howlader Bangladesh",
+      "seoDescription": "Advanced Excel automation converting raw garment factory PO sheets into clean CSV feeds for InDesign data merge, plus practical Bengali Excel training."
     },
     {
+      "timeline": "3–6 Hours",
+      "workflowDetails": "Connecting cleaned CSV/Excel data directly to master InDesign templates turns hours of repetitive single-tag typesetting into minutes of verified automated pagination—eliminating mismatched sizes, SKUs, and pricing errors.",
+      "summary": "End-to-end Excel to InDesign data merge systems generating bulk label layouts, variable data barcode labels, QR labels, price tags, and catalogues without manual copy-paste.",
       "number": "04",
       "slug": "indesign-automation",
-      "title": "InDesign Automation",
-      "seoTitle": "Excel to InDesign Data Merge & Bulk Label Layout Automation | Emon Howlader",
-      "seoDescription": "End-to-end InDesign automation and Excel to InDesign data merge pipelines for variable data hang tags, barcode labels, QR labels, and bulk multi-up sheets.",
       "heroHeadline": "Excel to InDesign Data Merge & Variable Data Systems",
-      "tags": ["Data Merge", "Variable Data", "Bulk Label Layout"],
-      "timeline": "3–6 Hours",
-      "imageSlot": "serviceInDesignAutomation",
-      "summary": "End-to-end Excel to InDesign data merge systems generating bulk label layouts, variable data barcode labels, QR labels, price tags, and catalogues without manual copy-paste.",
       "deliverables": [
         "Master InDesign variable data templates & GREP styles",
         "Automated QR label, EAN/UPC & GS1 barcode label linking",
         "Multi-page print-ready PDF/X batch export workflows"
       ],
-      "workflowDetails": "Connecting cleaned CSV/Excel data directly to master InDesign templates turns hours of repetitive single-tag typesetting into minutes of verified automated pagination—eliminating mismatched sizes, SKUs, and pricing errors.",
       "faq": [
         {
           "q": "How many SKU variants can Excel to InDesign data merge process at once?",
@@ -110,25 +117,29 @@
           "q": "Can variable QR codes and barcodes be generated automatically inside InDesign?",
           "a": "Yes. QR labels and EAN/UPC barcodes bind directly from spreadsheet columns into dynamic Data Merge fields with quiet-zone safety."
         }
-      ]
+      ],
+      "title": "InDesign Automation",
+      "tags": [
+        "Data Merge",
+        "Variable Data",
+        "Bulk Label Layout"
+      ],
+      "imageSlot": "serviceInDesignAutomation",
+      "seoTitle": "Excel to InDesign Data Merge & Bulk Label Layout Automation | Emon Howlader",
+      "seoDescription": "End-to-end InDesign automation and Excel to InDesign data merge pipelines for variable data hang tags, barcode labels, QR labels, and bulk multi-up sheets."
     },
     {
+      "timeline": "3–6 Hours",
+      "workflowDetails": "Every press file undergoes strict pre-press verification before plate exposure or thermal printing—checking hairlines, bleed traps, Pantone spot ink knockouts, and ANSI barcode scan clarity.",
+      "summary": "Strict Acrobat pre-press preflighting, CMYK trapping, bulk gang-run sheet imposition, and 203/300 DPI thermal calibration for crisp factory printing on tags, labels, and carton stickers.",
       "number": "05",
       "slug": "pre-press-print-production",
-      "title": "Pre-press & Print Production",
-      "seoTitle": "Pre-press Automation, Gang-Run Imposition & Thermal Barcode QA | Bangladesh",
-      "seoDescription": "Strict pre-press PDF/X preflighting, gang-run imposition, CMYK trapping, and 203/300 DPI thermal barcode & QR label calibration for garment accessories factories.",
       "heroHeadline": "Pre-press Preflight, Imposition & Thermal Barcode QA",
-      "tags": ["Pre-press", "Gang-Run Layout", "Thermal Printing"],
-      "timeline": "3–6 Hours",
-      "imageSlot": "servicePrepressProduction",
-      "summary": "Strict Acrobat pre-press preflighting, CMYK trapping, bulk gang-run sheet imposition, and 203/300 DPI thermal calibration for crisp factory printing on tags, labels, and carton stickers.",
       "deliverables": [
         "Acrobat PDF/X-4 preflighting & rich-black overprint checks",
         "Step-and-repeat gang-run sheet imposition for press plates",
         "Thermal ribbon speed/heat & barcode scanner verification"
       ],
-      "workflowDetails": "Every press file undergoes strict pre-press verification before plate exposure or thermal printing—checking hairlines, bleed traps, Pantone spot ink knockouts, and ANSI barcode scan clarity.",
       "faq": [
         {
           "q": "Why does thermal barcode printing need dedicated pre-press calibration?",
@@ -138,7 +149,16 @@
           "q": "Do you set up step-and-repeat gang-run imposition sheets?",
           "a": "Yes. I arrange mixed SKU variants onto press sheets with crop, fold, drill, and plate control bars for minimum paper waste."
         }
-      ]
+      ],
+      "title": "Pre-press & Print Production",
+      "tags": [
+        "Pre-press",
+        "Gang-Run Layout",
+        "Thermal Printing"
+      ],
+      "imageSlot": "servicePrepressProduction",
+      "seoTitle": "Pre-press Automation, Gang-Run Imposition & Thermal Barcode QA | Bangladesh",
+      "seoDescription": "Strict pre-press PDF/X preflighting, gang-run imposition, CMYK trapping, and 203/300 DPI thermal barcode & QR label calibration for garment accessories factories."
     }
   ]
 }
