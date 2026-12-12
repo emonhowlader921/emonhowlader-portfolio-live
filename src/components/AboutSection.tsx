@@ -123,7 +123,7 @@ export default function AboutSection() {
     return () => observer.disconnect();
   }, []);
 
-  const lineStart = ['Eighteen', 'years', 'of'];
+  const lineStart = ['Nineteen', 'years', 'of'];
   const italicWords = ['garments', 'accessories'];
   const midWords = ['craft,'];
   const lastLineGreyWords = ['engineered', 'for', 'automated', 'print', 'production.'];
@@ -140,7 +140,7 @@ export default function AboutSection() {
         {/* Top Row Labels */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-blue-200/12 pb-3 mb-5 font-mono text-xs tracking-widest uppercase">
           <span className="text-[#38BDF8]">(01) ABOUT &amp; STORY</span>
-          <span className="text-blue-200/70">18+ YEARS — DHAKA / GAZIPUR</span>
+          <span className="text-blue-200/70">19+ YEARS — DHAKA / GAZIPUR</span>
         </div>
       </div>
 
@@ -173,7 +173,7 @@ export default function AboutSection() {
         className="mx-auto max-w-7xl px-5 sm:px-8"
       >
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10 items-start">
-          {/* Left Column: Arched Dark Navy Grid Panel with Replaced Polyhedron Wireframe + Contained EST. 18+ & Currently Crafting */}
+          {/* Left Column: Arched Dark Navy Grid Panel with Replaced Polyhedron Wireframe + Contained EST. 19+ & Currently Crafting */}
           <div className="lg:col-span-5 relative">
             <div
               style={{
@@ -198,12 +198,12 @@ export default function AboutSection() {
                 className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#06142B] via-[#06142B]/80 to-transparent"
               />
 
-              {/* Strictly Contained Bottom Row INSIDE Arch Box: EST. 18+ Left + CURRENTLY CRAFTING Right */}
+              {/* Strictly Contained Bottom Row INSIDE Arch Box: EST. 19+ Left + CURRENTLY CRAFTING Right */}
               <div className="relative z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                 <div className="shrink-0">
                   <p className="font-mono text-xs tracking-widest text-blue-200/80">EST.</p>
                   <p className="font-display text-5xl sm:text-[4.25rem] font-extrabold leading-[0.95] tracking-tight bg-gradient-to-r from-[#3B82F6] via-[#38BDF8] to-[#22D3EE] bg-clip-text text-transparent tabular-nums">
-                    18+
+                    19+
                   </p>
                 </div>
 
