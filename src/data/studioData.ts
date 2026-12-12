@@ -26,8 +26,7 @@ export const BRAND = {
   tagline: 'LEARN SMART. WORK FAST. AUTOMATION MODE.',
   experienceYears: 18,
   email: seoConfig.email,
-  ratingScore: '4.9/5',
-  bookingBadge: 'Booking Q4 2026 — two slots left',
+  bookingBadge: 'Available for new projects — Dhaka / Worldwide',
   city: seoConfig.city,
   serviceAreas: seoConfig.serviceAreas,
   whatsappShareUrl: seoConfig.whatsappShareUrl,
@@ -56,7 +55,7 @@ export const DIAGONAL_MARQUEE_ITEMS = [
 ];
 
 export const ABOUT_TICKER_ITEMS = [
-  'Booking Q4 2026 — two slots left',
+  'Excel to InDesign Data Merge',
   'Garments Accessories Systems',
   'Bengali Excel Lessons',
 ];

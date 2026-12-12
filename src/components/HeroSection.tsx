@@ -207,7 +207,7 @@ export default function HeroSection({ onOpenContact }: HeroSectionProps) {
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-8">
           {/* Left Column (5 / 12): Senior Graphic Designer (18+ years) first */}
           <div className="lg:col-span-5 space-y-5 relative z-20">
-            {/* Booking Q4 2026 — two slots left Pill Badge with Pulsing Green Dot */}
+            {/* Available for New Projects Pill Badge with Pulsing Green Dot */}
             <motion.div
               initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
@@ -484,10 +484,10 @@ export default function HeroSection({ onOpenContact }: HeroSectionProps) {
                 </div>
               </div>
 
-              {/* TRUSTED BY BRANDS IN Card with 8 Specialty Marks + Visible 4.9/5 Rating Row */}
+              {/* Core Production Disciplines Card with 8 Specialty Marks + Honest Scope Row */}
               <div className="rounded-[24px] border border-white/15 bg-[#071633]/95 backdrop-blur-xl p-4 sm:p-5 shadow-2xl space-y-3.5">
                 <div className="flex items-center justify-between gap-2 text-[11px] font-mono tracking-wider text-blue-100/85 uppercase">
-                  <span>TRUSTED BY BRANDS IN</span>
+                  <span>CORE PRODUCTION SCOPE</span>
                   <ArrowRight className="h-3.5 w-3.5 text-[#38BDF8]" aria-hidden="true" />
                 </div>
 
@@ -509,15 +509,10 @@ export default function HeroSection({ onOpenContact }: HeroSectionProps) {
                   ))}
                 </div>
 
-                {/* Visible 4.9/5 Client Rating Row */}
+                {/* Honest Location & Direct Workflow Row */}
                 <div className="flex items-center justify-between border-t border-white/12 pt-3 text-xs font-mono">
-                  <div className="flex items-center gap-1.5">
-                    <span className="text-[#38BDF8] tracking-tight" aria-hidden="true">
-                      ★★★★★
-                    </span>
-                    <span className="font-bold text-white tabular-nums">{BRAND.ratingScore}</span>
-                  </div>
-                  <span className="text-[11px] text-blue-100/80">Client Rating</span>
+                  <span className="font-semibold text-[#38BDF8]">Dhaka · Worldwide</span>
+                  <span className="text-[11px] text-blue-100/80">18+ Yrs · Direct</span>
                 </div>
               </div>
             </div>
