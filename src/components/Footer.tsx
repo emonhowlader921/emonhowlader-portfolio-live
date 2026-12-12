@@ -290,7 +290,7 @@ export default function Footer({ onNavigate, onOpenContact }: FooterProps) {
             transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
             className="font-display text-[clamp(1.6rem,7.2vw,5.25rem)] whitespace-nowrap font-extrabold leading-[1.04] tracking-[-0.03em] bg-gradient-to-b from-white via-[#7DD3FC] to-[#2563EB] bg-clip-text text-transparent uppercase"
           >
-            SMART AUTOMATION
+            EMON HOWLADER
           </motion.p>
         </div>
       </div>
