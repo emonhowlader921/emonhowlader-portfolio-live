@@ -8,6 +8,10 @@ interface FooterProps {
   onOpenContact: () => void;
 }
 
+// Fixed original launch moment (Asia/Dhaka). Never derive this from build or deploy time.
+const LAUNCHED_AT = new Date('2026-12-12T21:03:00+06:00');
+const LAUNCH_LABEL = `Launched ${new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Dhaka', day: 'numeric', month: 'short', year: 'numeric' }).format(LAUNCHED_AT)}, ${new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Dhaka', hour: 'numeric', minute: '2-digit', hour12: true }).format(LAUNCHED_AT)} Dhaka`;
+
 const SITEMAP = [
   { label: 'Home', href: '#top' },
   { label: 'Services', href: '#services' },
@@ -257,8 +261,8 @@ export default function Footer({ onNavigate, onOpenContact }: FooterProps) {
               />
               <span>
                 {dhakaTime.open
-                  ? 'Studio open · available now · Launched 12 Dec 2026, 9:03 PM Dhaka'
-                  : 'Studio closed · replies by 10:00 · Launched 12 Dec 2026, 9:03 PM Dhaka'}
+                  ? `Studio open · available now · ${LAUNCH_LABEL}`
+                  : `Studio closed · replies by 10:00 · ${LAUNCH_LABEL}`}
               </span>
             </p>
           </div>
