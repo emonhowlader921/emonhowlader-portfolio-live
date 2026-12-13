@@ -257,8 +257,8 @@ export default function Footer({ onNavigate, onOpenContact }: FooterProps) {
               />
               <span>
                 {dhakaTime.open
-                  ? 'Studio open · available now'
-                  : 'Studio closed · replies by 10:00'}
+                  ? 'Studio open · available now · Launched 12 Dec 2026, 9:03 PM Dhaka'
+                  : 'Studio closed · replies by 10:00 · Launched 12 Dec 2026, 9:03 PM Dhaka'}
               </span>
             </p>
           </div>
