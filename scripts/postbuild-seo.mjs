@@ -303,7 +303,7 @@ for (const p of pages) {
 }
 
 // Standalone static page: /excel (public/excel/index.html)
-routes.push({ path: '/excel', priority: '0.9', changefreq: 'weekly' });
+routes.push({ path: '/excel/', priority: '0.9', changefreq: 'weekly' });
 
 // Generate dynamic dist/robots.txt & dist/sitemap.xml
 const robotsTxt = `User-agent: *
