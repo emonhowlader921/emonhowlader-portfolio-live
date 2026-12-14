@@ -32,7 +32,8 @@ export default function DynamicHeadSeo({
       typeof window !== 'undefined' && window.location.origin
         ? window.location.origin
         : SEO_CONFIG.canonicalBaseUrl;
-    const canonicalUrl = `${origin}${cleanPath === '/' ? '/' : cleanPath}`;
+    const slashPath = cleanPath === '/' ? '/' : `${cleanPath.replace(/\/+$/, '')}/`;
+    const canonicalUrl = `${origin}${slashPath}`;
     const resolvedImage = image.startsWith('http') ? image : `${origin}${image}`;
 
     document.title = title;
@@ -60,11 +61,13 @@ export default function DynamicHeadSeo({
         name: f.q,
         acceptedAnswer: { '@type': 'Answer', text: f.a },
       })),
-      ...FAQ_ITEMS.map((f) => ({
-        '@type': 'Question',
-        name: f.question,
-        acceptedAnswer: { '@type': 'Answer', text: f.answer },
-      })),
+      ...(slashPath === '/' || slashPath === '/faq/'
+        ? FAQ_ITEMS.map((f) => ({
+            '@type': 'Question',
+            name: f.question,
+            acceptedAnswer: { '@type': 'Answer', text: f.answer },
+          }))
+        : []),
     ];
 
     const graph = {
@@ -75,7 +78,7 @@ export default function DynamicHeadSeo({
           name: BRAND.name,
           jobTitle: `${BRAND.role} — ${BRAND.specialty}`,
           email: `mailto:${BRAND.email}`,
-          url: canonicalUrl,
+          url: `${origin}/`,
           address: {
             '@type': 'PostalAddress',
             addressLocality: 'Dhaka',
@@ -100,10 +103,9 @@ export default function DynamicHeadSeo({
           description: SEO_CONFIG.metaDescription,
           founder: { '@type': 'Person', name: BRAND.name },
         },
-        {
-          '@type': 'FAQPage',
-          mainEntity: faqEntities,
-        },
+        ...(faqEntities.length
+          ? [{ '@type': 'FAQPage', mainEntity: faqEntities }]
+          : []),
       ],
     };
 

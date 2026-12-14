@@ -135,7 +135,7 @@ export default function Navbar({
   };
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, target: string) => {
-    if (target === '/excel') return; e.preventDefault();
+    if (target === '/excel/') return; e.preventDefault();
     setOpenDropdown(null);
     setMenuOpen(false);
     onNavigate(target);
@@ -295,7 +295,7 @@ export default function Navbar({
               {renderNavPillContent('work', 'Portfolio')}
             </a>
 
-            {/* Excel Automation Link (static page: plain anchor, real page load) */} <a href="/excel" onMouseEnter={() => { setHoveredNav('excel'); setOpenDropdown(null); }} className="relative inline-flex items-center rounded-full px-3.5 py-1.5 whitespace-nowrap">{renderNavPillContent('excel', 'Excel Automation')}</a> {/* Pages Dropdown (FAQ + Clients + Disciplines + Custom CMS Pages + 404) */}
+            {/* Excel Automation Link (static page: plain anchor, real page load) */} <a href="/excel/" onMouseEnter={() => { setHoveredNav('excel'); setOpenDropdown(null); }} className="relative inline-flex items-center rounded-full px-3.5 py-1.5 whitespace-nowrap">{renderNavPillContent('excel', 'Excel Automation')}</a> {/* Pages Dropdown (FAQ + Clients + Disciplines + Custom CMS Pages + 404) */}
             <div
               className="relative"
               onMouseEnter={() => {
@@ -481,7 +481,7 @@ export default function Navbar({
                 { label: 'About & Story', href: '#about' },
                 { label: 'Services', href: '#services' },
                 { label: 'Process', href: '#process' },
-                { label: 'Portfolio', href: '#work' }, { label: 'Excel Automation', href: '/excel' },
+                { label: 'Portfolio', href: '#work' }, { label: 'Excel Automation', href: '/excel/' },
                 { label: 'FAQ', href: '/faq' },
                 { label: 'About Me & Crafts', href: '#team' },
                 { label: 'Journal', href: '#journal' },
