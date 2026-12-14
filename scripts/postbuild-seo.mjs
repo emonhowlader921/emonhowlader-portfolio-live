@@ -40,18 +40,20 @@ if (!fs.existsSync(distIndexPath)) {
 
 const baseHtml = fs.readFileSync(distIndexPath, 'utf8');
 
-function buildJsonLd(canonicalUrl, extraFaq = []) {
+function buildJsonLd(canonicalUrl, extraFaq = [], includeGlobalFaq = false) {
   const faqEntities = [
     ...extraFaq.map((f) => ({
       '@type': 'Question',
       name: f.q,
       acceptedAnswer: { '@type': 'Answer', text: f.a },
     })),
-    ...faq.map((f) => ({
-      '@type': 'Question',
-      name: f.question,
-      acceptedAnswer: { '@type': 'Answer', text: f.answer },
-    })),
+    ...(includeGlobalFaq
+      ? faq.map((f) => ({
+          '@type': 'Question',
+          name: f.question,
+          acceptedAnswer: { '@type': 'Answer', text: f.answer },
+        }))
+      : []),
   ];
 
   return JSON.stringify({
@@ -62,7 +64,7 @@ function buildJsonLd(canonicalUrl, extraFaq = []) {
         name: seo.ownerName,
         jobTitle: `${seo.role} — Garments Accessories Design & Automation`,
         email: `mailto:${seo.email}`,
-        url: canonicalUrl,
+        url: `${baseUrl}/`,
         address: {
           '@type': 'PostalAddress',
           addressLocality: 'Dhaka',
@@ -87,16 +89,15 @@ function buildJsonLd(canonicalUrl, extraFaq = []) {
         description: seo.metaDescription,
         founder: { '@type': 'Person', name: seo.ownerName },
       },
-      {
-        '@type': 'FAQPage',
-        mainEntity: faqEntities,
-      },
+      ...(faqEntities.length
+        ? [{ '@type': 'FAQPage', mainEntity: faqEntities }]
+        : []),
     ],
   });
 }
 
-function renderHtmlPage({ routePath, title, description, ogImage, extraFaq = [], bodyHtml = '' }) {
-  const cleanPath = routePath === '/' ? '/' : routePath.replace(/\/+$/, '');
+function renderHtmlPage({ routePath, title, description, ogImage, extraFaq = [], bodyHtml = '', includeGlobalFaq = false }) {
+  const cleanPath = routePath === '/' ? '/' : `${routePath.replace(/\/+$/, '')}/`;
   const canonicalUrl = `${baseUrl}${cleanPath}`;
   const fullImage = ogImage.startsWith('http') ? ogImage : `${baseUrl}${ogImage}`;
 
@@ -114,7 +115,7 @@ function renderHtmlPage({ routePath, title, description, ogImage, extraFaq = [],
     <meta name="twitter:title" content="${escapeHtml(title)}" />
     <meta name="twitter:description" content="${escapeHtml(description)}" />
     <meta name="twitter:image" content="${escapeHtml(fullImage)}" />
-    <script type="application/ld+json" data-dynamic-seo="true">${buildJsonLd(canonicalUrl, extraFaq)}</script>
+    <script type="application/ld+json" data-dynamic-seo="true">${buildJsonLd(canonicalUrl, extraFaq, includeGlobalFaq)}</script>
   `;
 
   // Strip initial placeholder SEO tags before replacing with route-specific head tags
@@ -147,10 +148,11 @@ const navLinksHtml = `
   <nav aria-label="Services and Guides">
     <ul>
       <li><a href="/">Home</a></li>
-      <li><a href="/faq">FAQ</a></li>
-      ${services.map((s) => `<li><a href="/services/${escapeHtml(s.slug)}">${escapeHtml(s.title)}</a></li>`).join('\n')}
-      ${journal.map((p) => `<li><a href="/journal/${escapeHtml(p.slug)}">${escapeHtml(p.title)}</a></li>`).join('\n')}
-      ${pages.map((p) => `<li><a href="/${escapeHtml(p.slug)}">${escapeHtml(p.title)}</a></li>`).join('\n')}
+      <li><a href="/faq/">FAQ</a></li>
+      <li><a href="/excel/">Excel Automation</a></li>
+      ${services.map((s) => `<li><a href="/services/${escapeHtml(s.slug)}/">${escapeHtml(s.title)}</a></li>`).join('\n')}
+      ${journal.map((p) => `<li><a href="/journal/${escapeHtml(p.slug)}/">${escapeHtml(p.title)}</a></li>`).join('\n')}
+      ${pages.map((p) => `<li><a href="/${escapeHtml(p.slug)}/">${escapeHtml(p.title)}</a></li>`).join('\n')}
     </ul>
   </nav>
 `;
@@ -167,7 +169,7 @@ const homeFallback = `
       ${services
         .map(
           (s) =>
-            `<article><h3><a href="/services/${escapeHtml(s.slug)}">${escapeHtml(s.title)}</a></h3><p>${escapeHtml(s.summary)}</p></article>`
+            `<article><h3><a href="/services/${escapeHtml(s.slug)}/">${escapeHtml(s.title)}</a></h3><p>${escapeHtml(s.summary)}</p></article>`
         )
         .join('\n')}
     </section>
@@ -185,6 +187,7 @@ writeRouteFile(
     title: seo.defaultTitle,
     description: seo.metaDescription,
     ogImage: seo.ogImage,
+    includeGlobalFaq: true,
     bodyHtml: homeFallback,
   })
 );
@@ -207,6 +210,7 @@ writeRouteFile(
     description:
       'Frequently asked questions on hang tag, woven label, care label, barcode/QR variable data, Excel to InDesign data merge, and pre-press printing in Bangladesh.',
     ogImage: seo.ogImage,
+    includeGlobalFaq: true,
     bodyHtml: faqFallback,
   })
 );
@@ -321,7 +325,7 @@ const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 ${routes
   .map(
     (r) => `  <url>
-    <loc>${escapeXml(`${baseUrl}${r.path}`)}</loc>
+    <loc>${escapeXml(`${baseUrl}${r.path === '/' ? '/' : `${r.path.replace(/\/+$/, '')}/`}`)}</loc>
     <lastmod>${today}</lastmod>
     <changefreq>${r.changefreq}</changefreq>
     <priority>${r.priority}</priority>
