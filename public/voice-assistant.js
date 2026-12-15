@@ -50,7 +50,22 @@
   function buildReply(text, bnOverride) {
     var bn = bnOverride !== undefined ? bnOverride : isBengali(text), s = (text || '').toLowerCase(), page = matchPage(text);
     var reply = null;
-    if (!has(s, ['indesign','ইনডিজাইন','template','টেমপ্লেট']) && has(s, ['কি কি কাজ', 'কী কী কাজ', 'কি কাজ করো', 'কী কাজ', 'services', 'what do you do', 'what work', 'কাজ করো', 'সার্ভিস'])) {
+    if (has(s, ['সিকিউর', 'secure', 'security', 'নিরাপদ'])) {
+      reply = bn ? 'আপনার data শুধু আপনার কাজের জন্যই ব্যবহার হয়, অন্য কারো সাথে share করা হয় না। কাজ শেষ হলে চাইলে file delete করে দেওয়া হয়। নিশ্চিন্তে sample পাঠাতে পারেন।'
+                 : 'Your data is used only for your job and never shared with anyone else. After delivery, files can be deleted on request. You can safely send a sample.';
+    } else if (has(s, ['ইনফরমেশন', 'information', 'কি কি দিতে হবে', 'কী কী দিতে'])) {
+      reply = bn ? 'শুধু তিনটা জিনিস লাগবে: আপনার design/sample file, Excel/CSV data, আর size-colour-barcode-এর condition। আমরা template বানিয়ে test করে print-ready করে দেবো। Sample পাঠালেই শুরু করা যাবে।'
+                 : 'We need just three things: your design or sample file, the Excel/CSV data, and your size, colour and barcode conditions. We build the template, test it, and deliver print-ready files.';
+    } else if (has(s, ['ফিচার', 'feature', 'benefit', 'সুবিধা'])) {
+      reply = bn ? 'Template-এর feature: Excel data auto বসে, barcode/QR auto তৈরি হয়, size-colour-serial condition অনুযায়ী বদলায়, ভুল কমে আর bulk কাজ মিনিটে হয়। আপনি শুধু data বদলাবেন, বাকিটা template করবে।'
+                 : 'Template features: Excel data flows in automatically, barcodes/QR generate themselves, size, colour and serial follow your conditions, mistakes drop and bulk work takes minutes.';
+    } else if (has(s, ['অটোমেশনটা', 'automation কিভাবে', 'কিভাবে বানাও', 'কীভাবে বানাও'])) {
+      reply = bn ? 'আমরা প্রথমে আপনার কাজটা বুঝি, তারপর InDesign template আর script বানাই যাতে Excel data নিজে নিজে design-এ বসে যায়। Test করে দেখিয়ে তারপর delivery দিই।'
+                 : 'First we understand your job, then build the InDesign template and script so Excel data flows into the design by itself. We test it, show you, then deliver.';
+    } else if (has(s, ['indesign এর কি', 'indesign-এর কি', 'indesign কি কি'])) {
+      reply = bn ? 'InDesign-এ আমরা hang tag, label, barcodeসহ print-ready artwork করি, Excel থেকে data merge করে bulk file বানাই, আর template/script দিয়ে পুরো কাজটা automation করি।'
+                 : 'In InDesign we make print-ready hang tags and labels with barcodes, merge Excel data for bulk files, and automate the whole job with templates and scripts.';
+    } else     if (!has(s, ['indesign','ইনডিজাইন','template','টেমপ্লেট']) && has(s, ['কি কি কাজ', 'কী কী কাজ', 'কি কাজ করো', 'কী কাজ', 'services', 'what do you do', 'what work', 'কাজ করো', 'সার্ভিস'])) {
       reply = bn ? 'আমরা graphic design আর garments accessories design করি—hang tag, woven label, care label, barcode/QR, carton/polybag artwork। সাথে Excel থেকে InDesign automation, InDesign/Excel/Illustrator script, আর Excel macro template বানাই। কোনটা নিয়ে জানতে চান বলুন।'
                  : 'We do graphic design and garments accessories design: hang tags, woven labels, care labels, barcode/QR, carton and polybag artwork. We also build Excel to InDesign automation, InDesign, Excel and Illustrator scripts, and Excel macro templates. Which one would you like to know about?';
     } else if (has(s, ['indesign template', 'ইনডিজাইন টেমপ্লেট', 'template নিয়ে', 'টেমপ্লেট নিয়ে'])) {
