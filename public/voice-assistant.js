@@ -79,8 +79,8 @@
       reply = bn ? 'আসসালামু আলাইকুম! আমি Emon-এর Voice Assistant। Hang tag, label, InDesign automation বা Excel template নিয়ে প্রশ্ন করুন।'
                  : 'Hello! I am Emon\u2019s Voice Assistant. Ask me about hang tags, labels, InDesign automation or Excel templates.';
     } else {
-      reply = bn ? 'দুঃখিত, আমি শুধু Emon-এর কাজের বিষয়ে বলতে পারি—graphic design, garments accessories, InDesign ও Excel automation। এই বিষয়ে কিছু জানতে চাইলে বলুন।'
-                 : 'Sorry, I can only talk about Emon\u2019s work: graphic design, garments accessories, and InDesign and Excel automation. Please ask about those.';
+      reply = bn ? 'বুঝেছি। Design, InDesign automation, Excel automation—এই related যেকোনো প্রশ্ন করুন, আমি answer দেবো। আপনার কাজটা একটু বিস্তারিত বলুন, তাহলে ঠিকভাবে সাহায্য করতে পারবো।'
+                 : 'Understood. Ask me anything related to design, InDesign automation or Excel automation and I will answer. Please tell me a little more about your job so I can help properly.';
       page = null;
     }
     return { reply: reply, page: page, lang: bn ? 'bn-BD' : 'en-US' };
