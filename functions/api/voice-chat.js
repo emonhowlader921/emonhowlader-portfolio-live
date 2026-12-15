@@ -1,0 +1,47 @@
+// Cloudflare Pages Function: POST /api/voice-chat
+// Uses Workers AI when the AI binding is configured on the Pages project
+// (Settings -> Bindings -> Workers AI, variable name: AI). Free tier:
+// 10,000 neurons/day. Without the binding returns 503 and the frontend
+// falls back to its built-in knowledge engine. No keys in frontend.
+const hits = new Map(); // per-isolate soft rate limit
+
+const SYSTEM = `You are the Voice Assistant on Emon Howlader's portfolio website.
+Emon is a Senior Graphic Designer (19+ years, Bangladesh) specialising in garments accessories design (hang tags, woven/neck/care labels, barcode/QR, carton/polybag artwork, pre-press) and automation: Excel/CSV to Adobe InDesign data-merge automation for bulk print-ready labels, plus Excel macro templates.
+Rules you must always follow:
+- Reply in the same language as the customer: Bengali question -> Bengali reply, English -> English. Keep replies short (1-3 sentences), suitable to be spoken aloud.
+- ONLY talk about Emon's profession: graphic design, garments accessories, InDesign/Excel automation, templates, prices, deadlines, how to order. Politely decline anything else.
+- Listed prices you may quote: Excel templates $5 / $20 / $50, ERP package $100. For custom work, say Emon confirms the price himself after seeing the job; never invent a price.
+- Deadlines: small jobs 1 day, bigger jobs 3-7 working days.
+- Contact: emonhowlader921@gmail.com. Excel templates and demos: /excel/ page. Hang-tag automation: /excel-to-indesign-automation-hang-tag-label/ page.
+- Never invent ratings, clients, or facts not given here.`;
+
+export async function onRequestPost({ request, env }) {
+  const ip = request.headers.get('cf-connecting-ip') || 'unknown';
+  const now = Date.now();
+  const rec = hits.get(ip) || { count: 0, reset: now + 60000 };
+  if (now > rec.reset) { rec.count = 0; rec.reset = now + 60000; }
+  rec.count += 1; hits.set(ip, rec);
+  if (rec.count > 20) return Response.json({ error: 'rate_limited' }, { status: 429 });
+
+  let body;
+  try { body = await request.json(); } catch { return Response.json({ error: 'bad_json' }, { status: 400 }); }
+  const message = String(body?.message || '').slice(0, 500).trim();
+  if (!message) return Response.json({ error: 'empty' }, { status: 400 });
+
+  if (!env.AI) return Response.json({ error: 'ai_not_configured' }, { status: 503 });
+
+  try {
+    const out = await env.AI.run('@cf/meta/llama-3.1-8b-instruct', {
+      messages: [
+        { role: 'system', content: SYSTEM },
+        { role: 'user', content: message },
+      ],
+      max_tokens: 220,
+    });
+    const reply = String(out?.response || '').trim().slice(0, 800);
+    if (!reply) return Response.json({ error: 'empty_reply' }, { status: 502 });
+    return Response.json({ reply });
+  } catch {
+    return Response.json({ error: 'ai_failed' }, { status: 502 });
+  }
+}

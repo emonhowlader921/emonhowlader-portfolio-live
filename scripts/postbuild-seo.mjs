@@ -140,6 +140,10 @@ function renderHtmlPage({ routePath, title, description, ogImage, extraFaq = [],
   if (bodyHtml) {
     html = html.replace('<div id="root"></div>', `<div id="root">${bodyHtml}</div>`);
   }
+  // Voice Assistant widget on every prerendered page
+  if (!html.includes('/voice-assistant.js')) {
+    html = html.replace('</body>', '<script defer src="/voice-assistant.js"></script>\n  </body>');
+  }
   return html;
 }
 
@@ -379,6 +383,16 @@ ${routes
 </urlset>
 `;
 fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf8');
+
+// Voice Assistant on the standalone Excel page too
+try {
+  const excelPath = path.join(distDir, 'excel', 'index.html');
+  let excelHtml = fs.readFileSync(excelPath, 'utf8');
+  if (!excelHtml.includes('/voice-assistant.js')) {
+    excelHtml = excelHtml.replace('</body>', '<script defer src="/voice-assistant.js"></script>\n</body>');
+    fs.writeFileSync(excelPath, excelHtml, 'utf8');
+  }
+} catch { /* excel page absent in this build; widget still on main pages */ }
 
 console.log(
   `postbuild-seo: Pre-rendered ${routes.length} routes, dist/sitemap.xml, and dist/robots.txt for ${baseUrl}`

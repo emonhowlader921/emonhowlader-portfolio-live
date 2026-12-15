@@ -1,0 +1,234 @@
+/* Voice Assistant for Emon Howlader portfolio.
+   Customer speaks (or types), assistant replies in voice + text.
+   Bengali -> Bengali, English -> English. Profession topics only.
+   Tries /api/voice-chat (Cloudflare Workers AI when binding is set);
+   falls back to built-in knowledge engine. No API keys in frontend. */
+(function () {
+  'use strict';
+  if (window.__voiceAssistantLoaded) return;
+  window.__voiceAssistantLoaded = true;
+
+  var EMAIL = 'emonhowlader921@gmail.com';
+  var PAGES = [
+    { keys: ['hang tag', 'হ্যাং ট্যাগ', 'হ্যাংট্যাগ', 'care label', 'কেয়ার লেবেল', 'woven', 'ওভেন', 'neck label', 'label design', 'লেবেল ডিজাইন', 'garments accessories', 'গার্মেন্টস অ্যাক্সেসরিজ', 'trim', 'ট্রিম'],
+      url: '/services/garments-accessories-design/', title: 'Hang Tag and Care Label Artwork Design' },
+    { keys: ['indesign automation', 'ইনডিজাইন অটোমেশন', 'data merge', 'ডাটা মার্জ', 'bulk label', 'বাল্ক'],
+      url: '/excel-to-indesign-automation-hang-tag-label/', title: 'Excel to InDesign Automation for Hang Tags and Labels' },
+    { keys: ['indesign', 'ইনডিজাইন'],
+      url: '/services/indesign-automation/', title: 'InDesign Automation Service' },
+    { keys: ['excel template', 'এক্সেল টেমপ্লেট', 'macro', 'ম্যাক্রো', 'erp', 'ইআরপি', 'excel automation', 'এক্সেল অটোমেশন', 'excel', 'এক্সেল'],
+      url: '/excel/', title: 'Excel Automation Templates — Download Demos' },
+    { keys: ['barcode', 'বারকোড', 'qr', 'কিউআর'],
+      url: '/services/garments-accessories-design/', title: 'Barcode and QR Label Design' },
+    { keys: ['prepress', 'pre-press', 'প্রিপ্রেস', 'print ready', 'প্রিন্ট রেডি', 'carton', 'কার্টন', 'polybag', 'পলিব্যাগ'],
+      url: '/services/pre-press-print-production/', title: 'Apparel Trim Prepress Artwork' },
+    { keys: ['graphic design', 'গ্রাফিক ডিজাইন', 'designer', 'ডিজাইনার'],
+      url: '/services/graphic-design/', title: 'Graphic Designer for Garments Accessories' },
+    { keys: ['bangladesh', 'বাংলাদেশ', 'dhaka', 'ঢাকা', 'gazipur', 'গাজীপুর'],
+      url: '/bangladesh-apparel-trim-prepress-guide/', title: 'Garments Accessories Label Design Service in Bangladesh' },
+    { keys: ['faq', 'question', 'প্রশ্ন', 'how to start', 'কীভাবে শুরু', 'কিভাবে শুরু'],
+      url: '/faq/', title: 'FAQ — How Work Starts' }
+  ];
+
+  function isBengali(t) { return /[\u0980-\u09FF]/.test(t || ''); }
+  function matchPage(t) {
+    var s = (t || '').toLowerCase();
+    for (var i = 0; i < PAGES.length; i++)
+      for (var j = 0; j < PAGES[i].keys.length; j++)
+        if (s.indexOf(PAGES[i].keys[j]) !== -1) return PAGES[i];
+    return null;
+  }
+  function has(s, words) {
+    for (var i = 0; i < words.length; i++) if (s.indexOf(words[i]) !== -1) return true;
+    return false;
+  }
+
+  function localReply(text) {
+    var bn = isBengali(text), s = (text || '').toLowerCase(), page = matchPage(text);
+    var reply = null;
+    if (has(s, ['price', 'cost', 'দাম', 'কত টাকা', 'রেট', 'charge'])) {
+      if (has(s, ['excel', 'এক্সেল', 'template', 'টেমপ্লেট', 'macro', 'ম্যাক্রো']))
+        reply = bn ? 'Excel template-এর দাম $5, $20 আর $50—ERP package $100। Demo download করে আগে দেখতে পারবেন।'
+                   : 'Excel templates are $5, $20 and $50, and the ERP package is $100. You can download a demo first.';
+      else
+        reply = bn ? 'Custom কাজের দাম কাজটা দেখে Emon নিজে confirm করবেন। আপনার কাজের বিবরণ email করে দিন, তিনি জানিয়ে দেবেন।'
+                   : 'For custom work, Emon confirms the price himself after seeing the job. Please email your job details and he will reply.';
+    } else if (has(s, ['deadline', 'time', 'কত দিন', 'কতদিন', 'সময়', 'ডেডলাইন', 'delivery', 'ডেলিভারি'])) {
+      reply = bn ? 'ছোট কাজ সাধারণত 1 দিনে, আর বড় কাজ 3 থেকে 7 কর্মদিবসে delivery দেওয়া হয়।'
+                 : 'Small jobs usually take 1 day, and bigger jobs take 3 to 7 working days.';
+    } else if (has(s, ['order', 'অর্ডার', 'buy', 'কিনতে', 'start', 'শুরু', 'hire', 'কাজ দিতে'])) {
+      reply = bn ? 'কাজ শুরু করতে আপনার data বা sample আর কী লাগবে সেটা email করুন। Template হলে Excel page থেকে Order Now চাপলেই হবে।'
+                 : 'To start, email your data or sample and what you need. For a template, use Order Now on the Excel page.';
+    } else if (has(s, ['experience', 'অভিজ্ঞতা', 'who is', 'কে তিনি', 'about emon', 'সম্পর্কে জানতে'])) {
+      reply = bn ? 'Emon Howlader একজন Senior Graphic Designer, 19 বছরের বেশি অভিজ্ঞতা—garments accessories design আর InDesign ও Excel automation-এ।'
+                 : 'Emon Howlader is a Senior Graphic Designer with 19+ years in garments accessories design and InDesign and Excel automation.';
+    } else if (has(s, ['contact', 'যোগাযোগ', 'email', 'ইমেইল', 'whatsapp', 'হোয়াটসঅ্যাপ'])) {
+      reply = bn ? 'Email করুন ' + EMAIL + ' ঠিকানায়, অথবা page-এর WhatsApp button ব্যবহার করুন।'
+                 : 'Email ' + EMAIL + ', or use the WhatsApp button on this page.';
+    } else if (page) {
+      reply = bn ? 'হ্যাঁ, এই কাজটা Emon করেন। এই পেজটা একটু দেখুন—ওখানে বিস্তারিত আছে।'
+                 : 'Yes, Emon does this work. Please take a look at this page for details.';
+    } else if (has(s, ['hello', 'hi', 'হ্যালো', 'আসসালামু', 'salam'])) {
+      reply = bn ? 'আসসালামু আলাইকুম! আমি Emon-এর Voice Assistant। Hang tag, label, InDesign automation বা Excel template নিয়ে প্রশ্ন করুন।'
+                 : 'Hello! I am Emon\u2019s Voice Assistant. Ask me about hang tags, labels, InDesign automation or Excel templates.';
+    } else {
+      reply = bn ? 'দুঃখিত, আমি শুধু Emon-এর কাজের বিষয়ে বলতে পারি—graphic design, garments accessories, InDesign ও Excel automation। এই বিষয়ে কিছু জানতে চাইলে বলুন।'
+                 : 'Sorry, I can only talk about Emon\u2019s work: graphic design, garments accessories, and InDesign and Excel automation. Please ask about those.';
+      page = null;
+    }
+    return { reply: reply, page: page, lang: bn ? 'bn-BD' : 'en-US' };
+  }
+
+  /* ---------- UI ---------- */
+  var css = document.createElement('style');
+  css.textContent =
+    '#va-btn{position:fixed;right:18px;bottom:92px;z-index:9998;display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#0b2a5b,#0891b2);color:#fff;border:1px solid rgba(103,232,249,.6);border-radius:999px;padding:12px 18px;font:600 15px system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 28px rgba(8,145,178,.45)}' +
+    '#va-btn:hover{filter:brightness(1.15)}#va-btn .va-dot{width:10px;height:10px;border-radius:50%;background:#22d3ee;animation:vaPulse 1.6s infinite}' +
+    '@keyframes vaPulse{0%,100%{opacity:1}50%{opacity:.3}}' +
+    '#va-panel{position:fixed;right:18px;bottom:160px;z-index:9999;width:min(380px,calc(100vw - 36px));max-height:min(560px,calc(100vh - 190px));display:none;flex-direction:column;background:#071a38;color:#eaf6ff;border:1px solid rgba(103,232,249,.45);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.55);font:400 15px/1.5 system-ui,sans-serif;overflow:hidden}' +
+    '#va-panel.open{display:flex}' +
+    '#va-head{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:linear-gradient(135deg,#0b2a5b,#0e7490)}' +
+    '#va-head b{font-size:16px}#va-head small{display:block;opacity:.85;font-weight:400}' +
+    '#va-close{background:none;border:0;color:#fff;font-size:22px;cursor:pointer;line-height:1}' +
+    '#va-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}' +
+    '.va-msg{max-width:88%;padding:10px 13px;border-radius:16px;white-space:pre-wrap;word-break:break-word}' +
+    '.va-user{align-self:flex-end;background:#0891b2;color:#fff;border-bottom-right-radius:4px}' +
+    '.va-bot{align-self:flex-start;background:rgba(255,255,255,.09);border:1px solid rgba(103,232,249,.25);border-bottom-left-radius:4px}' +
+    '.va-card{align-self:flex-start;background:rgba(34,211,238,.12);border:1px solid rgba(103,232,249,.5);border-radius:14px;padding:12px 14px;max-width:88%}' +
+    '.va-card a{color:#67e8f9;font-weight:700;text-decoration:none}.va-card a:hover{text-decoration:underline}' +
+    '#va-status{padding:0 14px;font-size:13px;color:#a5f3fc;min-height:18px}' +
+    '#va-form{display:flex;gap:8px;padding:12px;border-top:1px solid rgba(103,232,249,.25)}' +
+    '#va-input{flex:1;background:rgba(255,255,255,.08);border:1px solid rgba(103,232,249,.35);border-radius:999px;color:#fff;padding:10px 14px;font:inherit;min-width:0}' +
+    '#va-mic,#va-send{border:0;border-radius:50%;width:44px;height:44px;flex:0 0 44px;cursor:pointer;font-size:19px;color:#fff;background:#0891b2}' +
+    '#va-mic.listening{background:#dc2626;animation:vaPulse 1s infinite}' +
+    '#va-foot{display:flex;gap:8px;padding:0 12px 12px}' +
+    '#va-mail{flex:1;background:rgba(255,255,255,.08);color:#a5f3fc;border:1px solid rgba(103,232,249,.4);border-radius:999px;padding:9px;cursor:pointer;font:600 13px system-ui,sans-serif}';
+  document.head.appendChild(css);
+
+  var btn = document.createElement('button');
+  btn.id = 'va-btn'; btn.type = 'button';
+  btn.setAttribute('aria-label', 'Open voice chat');
+  btn.innerHTML = '<span class="va-dot"></span>🎙️ Voice Chat';
+  document.body.appendChild(btn);
+
+  var panel = document.createElement('section');
+  panel.id = 'va-panel'; panel.setAttribute('aria-label', 'Voice Assistant chat');
+  panel.innerHTML =
+    '<div id="va-head"><div><b>Voice Assistant</b><small>Emon Howlader — design &amp; automation</small></div>' +
+    '<button id="va-lang" type="button" aria-label="Mic language" style="background:rgba(255,255,255,.15);border:1px solid rgba(103,232,249,.5);color:#fff;border-radius:999px;padding:5px 11px;cursor:pointer;font:700 13px system-ui">বাংলা</button>'+
+    '<button id="va-close" type="button" aria-label="Close">×</button></div>' +
+    '<div id="va-msgs" aria-live="polite"></div><div id="va-status"></div>' +
+    '<form id="va-form"><button id="va-mic" type="button" aria-label="Speak">🎙️</button>' +
+    '<input id="va-input" type="text" maxlength="500" placeholder="Speak or type… / বলুন বা লিখুন…" autocomplete="off">' +
+    '<button id="va-send" type="submit" aria-label="Send">➤</button></form>' +
+    '<div id="va-foot"><button id="va-mail" type="button">✉️ Send this chat to Emon by email</button></div>';
+  document.body.appendChild(panel);
+
+  var msgs = panel.querySelector('#va-msgs'), status = panel.querySelector('#va-status');
+  var input = panel.querySelector('#va-input'), micBtn = panel.querySelector('#va-mic');
+  var transcript = [], greeted = false, recog = null, listening = false;
+  var micLang = /^bn/i.test(navigator.language || '') ? 'bn-BD' : 'en-US';
+  var langBtn = panel.querySelector('#va-lang');
+  function paintLang(){ langBtn.textContent = micLang === 'bn-BD' ? 'বাংলা 🎙️' : 'English 🎙️'; }
+  paintLang();
+  langBtn.addEventListener('click', function(){ micLang = micLang === 'bn-BD' ? 'en-US' : 'bn-BD'; paintLang(); status.textContent = micLang === 'bn-BD' ? 'Mic ভাষা: বাংলা' : 'Mic language: English'; });
+
+  function addMsg(text, who) {
+    var d = document.createElement('div');
+    d.className = 'va-msg ' + (who === 'user' ? 'va-user' : 'va-bot');
+    d.textContent = text; msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight;
+    transcript.push((who === 'user' ? 'Customer: ' : 'Assistant: ') + text);
+  }
+  function addCard(page, bn) {
+    var d = document.createElement('div'); d.className = 'va-card';
+    d.innerHTML = (bn ? 'এই পেজটা একটু দেখুন:<br>' : 'Please take a look at this page:<br>') +
+      '<a href="' + page.url + '">' + page.title + ' →</a>';
+    msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight;
+    transcript.push('Assistant showed page: ' + page.title + ' (' + page.url + ')');
+  }
+  function speak(text, lang) {
+    try {
+      if (!('speechSynthesis' in window)) return;
+      speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text); u.lang = lang;
+      var voices = speechSynthesis.getVoices() || [];
+      var v = voices.filter(function (x) { return x.lang && x.lang.toLowerCase().indexOf(lang.slice(0, 2)) === 0; })[0];
+      if (v) u.voice = v;
+      speechSynthesis.speak(u);
+    } catch (e) { /* text reply already shown */ }
+  }
+  function answer(text) {
+    var local = localReply(text);
+    var done = function (r) {
+      addMsg(r.reply, 'bot');
+      if (r.page) addCard(r.page, r.lang.indexOf('bn') === 0);
+      speak(r.reply, r.lang);
+      status.textContent = '';
+    };
+    status.textContent = local.lang.indexOf('bn') === 0 ? 'ভাবছি…' : 'Thinking…';
+    fetch('/api/voice-chat', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: text.slice(0, 500), lang: local.lang })
+    }).then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (data) {
+        if (data && data.reply) done({ reply: String(data.reply).slice(0, 800), page: matchPage(text) || local.page, lang: local.lang });
+        else done(local);
+      }).catch(function () { done(local); });
+  }
+  function submitText(text) {
+    text = (text || '').trim(); if (!text) return;
+    addMsg(text, 'user'); input.value = ''; answer(text);
+  }
+
+  btn.addEventListener('click', function () {
+    panel.classList.toggle('open');
+    if (panel.classList.contains('open') && !greeted) {
+      greeted = true;
+      addMsg('Hello! / আসসালামু আলাইকুম! 🎙️ Press the mic and speak, or type. Bengali or English — I reply in your language, in voice. Ask about hang tags, labels, InDesign automation or Excel templates.', 'bot');
+    }
+    if (panel.classList.contains('open')) input.focus();
+  });
+  panel.querySelector('#va-close').addEventListener('click', function () {
+    panel.classList.remove('open');
+    try { speechSynthesis.cancel(); } catch (e) {}
+    if (recog && listening) recog.stop();
+  });
+  panel.querySelector('#va-form').addEventListener('submit', function (e) {
+    e.preventDefault(); submitText(input.value);
+  });
+  panel.querySelector('#va-mail').addEventListener('click', function () {
+    var body = 'Voice chat transcript from emonhowlader.pages.dev:\n\n' +
+      (transcript.join('\n') || '(no messages yet)');
+    window.location.href = 'mailto:' + EMAIL + '?subject=' +
+      encodeURIComponent('Voice chat from your portfolio') + '&body=' + encodeURIComponent(body);
+  });
+
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  micBtn.addEventListener('click', function () {
+    if (!SR) {
+      status.textContent = 'Voice input is not supported in this browser — please type instead. / এই browser-এ voice চলবে না, লিখে পাঠান।';
+      input.focus(); return;
+    }
+    if (listening && recog) { recog.stop(); return; }
+    recog = new SR();
+    recog.lang = micLang;
+    recog.interimResults = false; recog.maxAlternatives = 1;
+    recog.onstart = function () {
+      listening = true; micBtn.classList.add('listening');
+      status.textContent = '🎙️ Listening… / শুনছি…';
+    };
+    recog.onresult = function (e) {
+      var t = e.results[0][0].transcript;
+      /* If Bengali was spoken but recognizer was in English, transcript still routes by keywords. */
+      submitText(t);
+    };
+    recog.onerror = function (e) {
+      status.textContent = e.error === 'not-allowed'
+        ? 'Microphone permission denied — allow mic or type instead. / Mic permission দিন, নাহলে লিখুন।'
+        : 'Could not hear clearly — try again or type. / আবার বলুন বা লিখুন।';
+    };
+    recog.onend = function () { listening = false; micBtn.classList.remove('listening'); };
+    try { recog.start(); } catch (e) { status.textContent = 'Mic could not start — please type.'; }
+  });
+  if ('speechSynthesis' in window) speechSynthesis.getVoices();
+})();
