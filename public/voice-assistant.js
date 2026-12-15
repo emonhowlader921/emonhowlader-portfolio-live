@@ -33,7 +33,7 @@
   function isBengali(t) {
     if (/[\u0980-\u09FF]/.test(t || '')) return true;
     /* Banglish typing (e.g. "dam koto", "kaj korte chai") is Bengali too. */
-    return /\b(dam|koto|taka|kaj|korte|chai|lagbe|hobe|koren|korbo|amar|apnar|kivabe|kobe|din|mas|bochor|oviggota|jogajog|script banan|baniye|dekhun|bolun|assalamu)\b/i.test(t || '');
+    return /\b(dam|koto|taka|kaj|korte|chai|lagbe|hobe|koren|korbo|amar|apnar|kivabe|kobe|din|mas|bochor|oviggota|jogajog|script banan|baniye|dekhun|bolun|assalamu|banate|kemon|achen)\b/i.test(t || '');
   }
   function matchPage(t) {
     var s = (t || '').toLowerCase();
@@ -47,64 +47,115 @@
     return false;
   }
 
+  function hasW(s, words){ for(var i=0;i<words.length;i++){ if(new RegExp('\\b'+words[i]+'\\b').test(s)) return true; } return false; }
   function buildReply(text, bnOverride) {
     var bn = bnOverride !== undefined ? bnOverride : isBengali(text), s = (text || '').toLowerCase(), page = matchPage(text);
     var reply = null;
-    if (has(s, ['সিকিউর', 'secure', 'security', 'নিরাপদ'])) {
-      reply = bn ? 'আপনার data শুধু আপনার কাজের জন্যই ব্যবহার হয়, অন্য কারো সাথে share করা হয় না। কাজ শেষ হলে চাইলে file delete করে দেওয়া হয়। নিশ্চিন্তে sample পাঠাতে পারেন।'
-                 : 'Your data is used only for your job and never shared with anyone else. After delivery, files can be deleted on request. You can safely send a sample.';
-    } else if (has(s, ['ইনফরমেশন', 'information', 'কি কি দিতে হবে', 'কী কী দিতে'])) {
-      reply = bn ? 'শুধু তিনটা জিনিস লাগবে: আপনার design/sample file, Excel/CSV data, আর size-colour-barcode-এর condition। আমরা template বানিয়ে test করে print-ready করে দেবো। Sample পাঠালেই শুরু করা যাবে।'
-                 : 'We need just three things: your design or sample file, the Excel/CSV data, and your size, colour and barcode conditions. We build the template, test it, and deliver print-ready files.';
-    } else if (has(s, ['ফিচার', 'feature', 'benefit', 'সুবিধা'])) {
-      reply = bn ? 'Template-এর feature: Excel data auto বসে, barcode/QR auto তৈরি হয়, size-colour-serial condition অনুযায়ী বদলায়, ভুল কমে আর bulk কাজ মিনিটে হয়। আপনি শুধু data বদলাবেন, বাকিটা template করবে।'
-                 : 'Template features: Excel data flows in automatically, barcodes/QR generate themselves, size, colour and serial follow your conditions, mistakes drop and bulk work takes minutes.';
-    } else if (has(s, ['অটোমেশনটা', 'automation কিভাবে', 'কিভাবে বানাও', 'কীভাবে বানাও'])) {
-      reply = bn ? 'আমরা প্রথমে আপনার কাজটা বুঝি, তারপর InDesign template আর script বানাই যাতে Excel data নিজে নিজে design-এ বসে যায়। Test করে দেখিয়ে তারপর delivery দিই।'
-                 : 'First we understand your job, then build the InDesign template and script so Excel data flows into the design by itself. We test it, show you, then deliver.';
-    } else if (has(s, ['indesign','ইনডিজাইন']) && has(s, ['কি কি','কী কী','কি কাজ','নিয়ে','what']) && !has(s,['template','টেমপ্লেট','feature','ফিচার'])) {
-      reply = bn ? 'InDesign-এ আমরা hang tag, label, barcodeসহ print-ready artwork করি, Excel থেকে data merge করে bulk file বানাই, আর template/script দিয়ে পুরো কাজটা automation করি।'
-                 : 'In InDesign we make print-ready hang tags and labels with barcodes, merge Excel data for bulk files, and automate the whole job with templates and scripts.';
-    } else     if (!has(s, ['indesign','ইনডিজাইন','template','টেমপ্লেট']) && has(s, ['কি কি কাজ', 'কী কী কাজ', 'কি কাজ করো', 'কী কাজ', 'services', 'what do you do', 'what work', 'কাজ করো', 'সার্ভিস'])) {
-      reply = bn ? 'আমরা InDesign automation, Excel automation আর Illustrator script নিয়ে কাজ করি। আপনার আসলে কোন related কাজ দরকার, আমাকে বলুন—সেই অনুযায়ী বলছি।'
-                 : 'We work with InDesign automation, Excel automation and Illustrator scripts. Which kind of work do you actually need? Tell me, and I will guide you accordingly.';
-    } else if (has(s, ['indesign template', 'ইনডিজাইন টেমপ্লেট', 'template নিয়ে', 'টেমপ্লেট নিয়ে'])) {
-      reply = bn ? 'InDesign template দিয়ে Excel/CSV data থেকে একসাথে অনেক hang tag, label, barcodeসহ print-ready file auto তৈরি হয়। Template-এ size, colour, barcode, QR, serial number—সব condition অনুযায়ী set করে দেওয়া হয়, যাতে manual কাজ ছাড়াই bulk কাজ হয়। এই পেজটা একটু দেখুন।'
-                 : 'With an InDesign template, Excel or CSV data automatically creates many print-ready hang tags and labels with barcodes. Size, colour, barcode, QR and serial numbers are set to your condition, so bulk work happens without manual typing. Please take a look at this page.';
-    } else if (has(s, ['hang tag', 'হ্যাং ট্যাগ']) && has(s, ['automation', 'help', 'কীভাবে', 'কিভাবে', 'সুবিধা'])) {
-      reply = bn ? 'Hang tag automation-এ Excel-এর data—style, size, price, barcode—সরাসরি InDesign template-এ বসে যায়। একবার template তৈরি হলে শত শত tag ভুল ছাড়া, দ্রুত print-ready হয়। এই পেজটা একটু দেখুন।'
-                 : 'In hang tag automation, Excel data like style, size, price and barcode flows straight into the InDesign template. Once the template is ready, hundreds of tags become print-ready quickly and without typing mistakes. Please take a look at this page.';
-    } else     if (has(s, ['script', 'স্ক্রিপ্ট', 'স্ক্রিপ্ট জেনারেট', 'automation script'])) {
-      reply = bn ? 'হ্যাঁ, InDesign, Excel আর Illustrator-এর script আপনার condition অনুযায়ী বানিয়ে দেওয়া হয়। এটা paid service, free নয়। আপনার total details বলুন বা email করুন—দাম কাজ দেখে Emon নিজে confirm করবেন।'
-                 : 'Yes, scripts for InDesign, Excel and Illustrator are made to your exact condition. This is a paid service, not free. Please share your total details by email, and Emon will confirm the price himself.';
-    } else if (has(s, ['price', 'cost', 'দাম', 'কত টাকা', 'রেট', 'charge', 'dam', 'koto taka', 'rate koto'])) {
-      if (has(s, ['excel', 'এক্সেল', 'template', 'টেমপ্লেট', 'macro', 'ম্যাক্রো']))
-        reply = bn ? 'Excel template-এর দাম $5, $20 আর $50—ERP package $100। Demo download করে আগে দেখতে পারবেন।'
-                   : 'Excel templates are $5, $20 and $50, and the ERP package is $100. You can download a demo first.';
+    function R(b,e){ reply = bn ? b : e; }
+    var priceQ = has(s,['price','cost','দাম','কত টাকা','রেট','dam','koto taka','rate koto','how much']) || hasW(s,['charge']);
+    if (has(s,['কেমন আছো','কেমন আছেন','how are you'])) {
+      R('ভালো আছি, ধন্যবাদ। বলুন, আপনার কি কাজ লাগবে?','I am well, thank you. Tell me, what work do you need?'); page=null;
+    } else if (has(s,['তোমার নাম','who are you','your name'])) {
+      R('আমি Emon Howlader-এর Voice Assistant। বলুন, আপনার কি কাজ লাগবে?','I am Emon Howlader\u2019s Voice Assistant. Tell me, what work do you need?'); page=null;
+    } else if (has(s,['আবহাওয়া','weather'])) {
+      R('ওটা আমি বলতে পারবো না, তবে কাজের ব্যাপারে সাহায্য করতে পারি। আপনার কি কাজ লাগবে বলুন।','I cannot tell the weather, but I can help with work. Tell me what you need.'); page=null;
+    } else if (has(s,['nda','এনডিএ','গোপনীয়','confidential'])) {
+      R('আপনার data শুধু আপনার কাজের জন্যই ব্যবহার হয়, share করা হয় না। NDA লাগলে email করুন, Emon নিজে দেখে confirm করবেন।','Your data is used only for your job and never shared. If you need an NDA, email us and Emon will confirm himself.'); page=null;
+    } else if (has(s,['সিকিউর','secure','security','নিরাপদ','safe','data after','ডেটা','my data'])) {
+      R('হ্যাঁ, নিরাপদ। আপনার data শুধু আপনার কাজের জন্যই ব্যবহার হয়, অন্য কারো সাথে share করা হয় না, কাজ শেষে চাইলে file delete করে দেওয়া হয়। Macro enable কেন লাগে তার guide-ও দেওয়া হয়, আগে demo দেখে নিতে পারবেন।','Yes, it is safe. Your data is used only for your job, never shared, and files can be deleted after delivery. You also get a guide on why macros need enabling, and you can see a demo first.');
+    } else if (has(s,['প্রসিডিউর','procedure','process','how do you work','workflow','কাজের ধাপ','steps'])) {
+      R('আমাদের procedure হলো: প্রথমে আপনার sample, data আর condition বুঝি, তারপর template বা script বানাই, test করে proof দেখাই, আপনি approve করলে print-ready file বা delivery দিই। আপনার কাজটা কোন ধরনের বলুন।','Our process: first we understand your sample, data and conditions, then build the template or script, test it and show you a proof, and after your approval we deliver print-ready files. Tell me what kind of job yours is.');
+    } else if (has(s,['proof','প্রুফ']) && has(s,['approve','অনুমোদন','bulk','আগে','না হলে'])) {
+      R('হ্যাঁ, bulk-এর আগে proof দেখে approve করতে পারবেন। Proof approve না হলে ঠিক করে আবার দেখানো হয়, approve-এর পরই final delivery।','Yes, you approve the proof before bulk. If the proof is not approved, we fix it and show it again; final delivery comes after approval.');
+    } else if (has(s,['revision','রিভিশন','support','সাপোর্ট','breaks','broken after','সমস্যা হলে','delivery এর পর','after delivery'])) {
+      R('Delivery-র পর সমস্যা হলে support দেওয়া হয়, revision-এর ব্যাপারটা কাজ অনুযায়ী Emon নিজে confirm করবেন। সমস্যাটা email করে জানান, ঠিক করে দেওয়া হবে।','Support is available if something goes wrong after delivery; revision terms are confirmed by Emon for each job. Email the problem and it will be fixed.');
+    } else if (has(s,['fix','repair','ঠিক করে','error দেয়','error দিচ্ছে','ভাঙা','not working','কাজ করছে না'])) {
+      R('হ্যাঁ, পুরনো macro বা file error দিলে fix/repair করে দেখা যায়। File-টা আর error-এর বিবরণ email করুন, দেখে বলা যাবে।','Yes, we can fix or repair an existing macro or file. Email the file and the error details and we will check it.');
+    } else if (hasW(s,['mac']) || has(s,['ম্যাক','windows','version','ভার্সন','excel 2016','excel 365','2016','365','চলবে'])) {
+      R('Windows Excel-এ সবচেয়ে ভালো চলে। Mac বা পুরনো version-এ কিছু feature সীমিত হতে পারে, তাই আপনার Excel version-টা বলুন, order-এর আগে Emon confirm করে দেবেন।','It runs best on Windows Excel. On Mac or older versions some features may be limited, so tell us your Excel version and Emon will confirm before you order.');
+    } else if (has(s,['payment কিভাবে','payment method','pay by','how to pay','পেমেন্ট','টাকা দেবো','refund','রিফান্ড','টাকা ফেরত'])) {
+      R('Payment আর refund-এর নিয়মটা কাজ অনুযায়ী Emon নিজে confirm করবেন। Email করুন, তিনি বিস্তারিত জানিয়ে দেবেন।','Payment and refund terms are confirmed by Emon himself for each job. Please email and he will explain.');
+      page=null;
+    } else if (has(s,['moq','minimum order','সর্বনিম্ন'])) {
+      R('Minimum order-এর ব্যাপারটা কাজ আর quantity অনুযায়ী Emon নিজে confirm করবেন। আপনার quantity আর কাজটা বলুন।','Minimum order depends on the job and quantity; Emon will confirm himself. Tell me your quantity and job.');
+    } else if (has(s,['print','প্রিন্ট']) && has(s,['only design','or design','করো','করেন','সহ','লাগবে'])) {
+      R('আমরা মূলত design, automation আর print-ready pre-press file বানাই। Printসহ লাগবে কিনা সেটা Emon নিজে confirm করবেন, আপনার quantity আর artwork পাঠান।','We mainly do design, automation and print-ready pre-press files. Whether printing is included is confirmed by Emon himself; send your quantity and artwork.');
+    } else if (has(s,['অফিস কোথায়','where are you','located','location','কোথায় থাকো','কোথায় আছেন'])) {
+      R('Emon Bangladesh থেকে কাজ করেন, আর online-এ সারা বিশ্বের client-এর কাজ করা হয়।','Emon works from Bangladesh and serves clients online worldwide.');
+    } else if (has(s,['online','us এ','usa','আমেরিকা','বিদেশ'])) {
+      R('হ্যাঁ, কাজটা online-এই হবে, আপনি US বা যেকোনো দেশে থাকলেও সমস্যা নেই। Sample আর details email করলেই শুরু করা যাবে।','Yes, the work is done online, wherever you are, including the USA. Email your sample and details to start.');
+    } else if (has(s,['শেখাও','শেখান','teach','course','কোর্স','class','ক্লাস','training'])) {
+      R('হ্যাঁ, Smart Automation by Emon-এ বাংলায় Excel আর automation শেখানো হয়। কোন topic শিখতে চান বলুন।','Yes, Excel and automation are taught in Bengali at Smart Automation by Emon. Tell me which topic you want to learn.');
+    } else if (has(s,['guide','documentation','ডকুমেন্ট','নির্দেশিকা'])) {
+      R('হ্যাঁ, কাজ শেষে file কিভাবে চালাবেন তার guide দেওয়া হয়, যাতে নিজেই ব্যবহার করতে পারেন।','Yes, you receive a guide on how to run the file yourself after delivery.');
+    } else if (has(s,['test','টেস্ট']) && has(s,['number','সংখ্যা','correct','ঠিক','কিভাবে','how'])) {
+      R('Delivery-র আগে আপনার data দিয়ে test করা হয়, সংখ্যা মিলিয়ে দেখা হয়, তারপর proof দেখিয়ে delivery দেওয়া হয়।','Before delivery we test with your data, check the numbers match, and show you a proof.');
+    } else if (has(s,['own the code','locked','ownership','code locked'])) {
+      R('Code locked থাকবে কিনা আর ownership-এর ব্যাপারটা কাজ অনুযায়ী Emon নিজে confirm করবেন, order-এর আগেই email-এ পরিষ্কার করে নেওয়া যাবে।','Whether the code stays locked and the ownership terms are confirmed by Emon himself; we can clear it by email before you order.');
+    } else if (has(s,['demo','ডেমো'])) {
+      R('হ্যাঁ, Excel template-এর demo download করে আগে দেখতে পারবেন। কোন template-টা দেখতে চান বলুন।','Yes, you can download an Excel template demo first. Tell me which template you want to see.');
+    } else if (has(s,['erp','ইআরপি']) && (priceQ || hasW(s,['buy']) || has(s,['কিনতে','kinte']))) {
+      R('ERP package-এর দাম $100। Demo download করে আগে দেখতে পারবেন, তারপর Order Now।','The ERP package is $100. Download the demo first, then use Order Now.');
+    } else if (has(s,['কালকে','আজকে','জরুরি','urgent','tomorrow','today','lead time','how long','কত দিন','কতদিন','deadline','ডেডলাইন','koto din','kotodin','kobe pabo','সময় লাগবে'])) {
+      R('ছোট কাজ সাধারণত 1 দিনে, বড় কাজ 3 থেকে 7 কর্মদিবসে হয়। জরুরি হলে sample-টা পাঠান, দেখে confirm করা যাবে আজকে বা কালকে হবে কিনা।','Small jobs usually take 1 day, bigger jobs 3 to 7 working days. If it is urgent, send the sample and we will confirm if today or tomorrow is possible.');
+    } else if (has(s,['combine','মেলাতে','একসাথে মেলা','reconcile','consolidat'])) {
+      R('হ্যাঁ, অনেক Excel file একসাথে combine করে reconcile করা আমাদের main কাজ। আপনার file কয়টা আর sample পাঠান, demo-ও দেখতে পারবেন।','Yes, combining many Excel files and reconciling them is our main work. Tell me how many files and send a sample; you can also see the demo.');
+    } else if (has(s,['data merge','ডাটা মার্জ','csv'])) {
+      R('হ্যাঁ, CSV বা Excel থেকে InDesign data merge হয়, bulk label/tag auto তৈরি হয়। আপনার data আর design sample পাঠান।','Yes, InDesign data merge from CSV or Excel works, creating bulk labels and tags automatically. Send your data and design sample.');
+    } else if (has(s,['barcode','বারকোড']) && has(s,['scan','স্ক্যান','retail'])) {
+      R('হ্যাঁ, real barcode তৈরি হয় আর proof-এ scan test করে দেওয়া হয়, যাতে retail-এ scan হয়।','Yes, real barcodes are generated and scan-tested on the proof so they scan at retail.');
+    } else if (has(s,['care label','কেয়ার লেবেল']) && has(s,['কি কি','কী কী','থাকতে','contents','what'])) {
+      R('Care label-এ সাধারণত Fibre content, care symbol, country of origin আর size থাকে। Buyer/market অনুযায়ী wording আপনি confirm করবেন, আমরা exactly বসিয়ে দেবো।','A care label usually carries fibre content, care symbols, country of origin and size. You confirm the wording for your buyer/market and we place it exactly.');
+    } else if (has(s,['buyer']) && has(s,['artwork','data'])) {
+      R('হ্যাঁ, buyer-এর artwork-এ Excel data auto বসিয়ে bulk print-ready করা যায়। Artwork আর data পাঠান।','Yes, Excel data can be placed automatically into the buyer artwork for bulk print-ready files. Send the artwork and data.');
+    } else if (has(s,['illustrator','ইলাস্ট্রেটর']) && has(s,['resize','rename','export','batch','নাম বসা','artboard'])) {
+      R('হ্যাঁ, Illustrator script দিয়ে batch resize, rename আর export (PDF/PNG/SVG) auto করা যায়, Excel থেকে নামও বসানো যায়। এটা paid service, আপনার file আর condition পাঠান, দাম Emon confirm করবেন।','Yes, an Illustrator script can batch resize, rename and export (PDF/PNG/SVG), and place names from Excel. It is a paid service; send your file and conditions and Emon will confirm the price.');
+    } else if (has(s,['invoice','ইনভয়েস']) || has(s,['report','রিপোর্ট']) && has(s,['automate','অটোমেট','প্রতি মাসে','monthly','same'])) {
+      R('হ্যাঁ, Excel থেকে invoice বা monthly report automation করা যায়, একই কাজ বারবার হাতে করতে হবে না। আপনার sample report/file পাঠান।','Yes, invoice or monthly report automation from Excel is possible, so the same work is not done by hand again. Send your sample file.');
+    } else if (has(s,['ইনফরমেশন','information','কি কি দিতে হবে','কী কী দিতে','need from me','কি লাগবে শুরু','start করতে'])) {
+      R('শুরু করতে লাগবে আপনার sample/design file, Excel/CSV data, আর size-colour-barcode-এর condition। Excel কাজ হলে এখন কিভাবে করেন আর কেমন output চান সেটাও বলুন।','To start we need your sample or design file, Excel/CSV data, and size, colour and barcode conditions. For Excel work, also tell us how you do it now and what output you want.');
+    } else if (has(s,['ফিচার','feature','benefit','সুবিধা'])) {
+      R('Template-এর feature: Excel data auto বসে, barcode/QR auto তৈরি হয়, size-colour-serial condition অনুযায়ী বদলায়, ভুল কমে আর bulk কাজ মিনিটে হয়। আপনি শুধু data বদলাবেন, বাকিটা template করবে।','Template features: Excel data flows in automatically, barcodes/QR generate themselves, size, colour and serial follow your conditions, mistakes drop and bulk work takes minutes.');
+    } else if (has(s,['hang tag','হ্যাং ট্যাগ']) && has(s,['automation','help','কীভাবে','কিভাবে','সাহায্য','সুবিধা'])) {
+      R('Hang tag automation-এ Excel-এর data, style, size, price, barcode, সরাসরি InDesign template-এ বসে যায়। একবার template তৈরি হলে শত শত tag ভুল ছাড়া দ্রুত print-ready হয়।','In hang tag automation, Excel data like style, size, price and barcode flows straight into the InDesign template. Once ready, hundreds of tags become print-ready quickly without typing mistakes.');
+    } else if (has(s,['অটোমেশনটা','automation কিভাবে','কিভাবে বানাও','কীভাবে বানাও','automation বানাতে','automate করা','automate my','automation চাই'])) {
+      R('আমরা প্রথমে আপনার কাজটা বুঝি, sample আর data দেখি, তারপর template আর script বানাই যাতে data নিজে নিজে design বা report-এ বসে যায়। Test করে proof দেখিয়ে তারপর delivery দিই। আপনার কাজটা বলুন।','First we understand your job and look at the sample and data, then build the template and script so data flows into the design or report by itself. We test it, show a proof, then deliver. Tell me about your job.');
+    } else if (has(s,['indesign','ইনডিজাইন']) && has(s,['কি কি','কী কী','কি কাজ','নিয়ে','what']) && !has(s,['template','টেমপ্লেট','feature','ফিচার'])) {
+      R('InDesign-এ আমরা hang tag, label, barcodeসহ print-ready artwork করি, Excel থেকে data merge করে bulk file বানাই, আর template/script দিয়ে পুরো কাজটা automation করি।','In InDesign we make print-ready hang tags and labels with barcodes, merge Excel data for bulk files, and automate the whole job with templates and scripts.');
+    } else if (has(s,['excel','এক্সেল']) && has(s,['কি কি','কী কী','কি কাজ','নিয়ে','what do you do','what work']) && !priceQ) {
+      R('Excel-এ আমরা macro template, অনেক file consolidation, reconciliation, payroll, inventory আর ERP-type system বানাই। আপনার কোন সমস্যাটা বলুন।','In Excel we build macro templates, multi-file consolidation, reconciliation, payroll, inventory and ERP-type systems. Tell me your problem.');
+    } else if (has(s,['illustrator','ইলাস্ট্রেটর']) && has(s,['কি','কী','what','নিয়ে','কাজ'])) {
+      R('Illustrator script দিয়ে repetitive design কাজ automate করি, size, colour, text বদল, batch export আর bulk artwork। আপনার কাজটা বলুন।','With Illustrator scripts we automate repetitive design work: size, colour and text changes, batch export and bulk artwork. Tell me about your job.');
+    } else if (has(s,['script','স্ক্রিপ্ট'])) {
+      R('হ্যাঁ, InDesign, Excel আর Illustrator-এর script আপনার condition অনুযায়ী বানিয়ে দেওয়া হয়। এটা paid service, free নয়। আপনার total details বলুন বা email করুন, দাম কাজ দেখে Emon নিজে confirm করবেন।','Yes, scripts for InDesign, Excel and Illustrator are made to your exact condition. This is a paid service, not free. Share your total details by email and Emon will confirm the price himself.');
+    } else if (has(s,['indesign template','ইনডিজাইন টেমপ্লেট','template নিয়ে','টেমপ্লেট নিয়ে','টেমপ্লেট বানাও'])) {
+      R('InDesign template দিয়ে Excel/CSV data থেকে একসাথে অনেক hang tag, label, barcodeসহ print-ready file auto তৈরি হয়। Size, colour, barcode, QR, serial, সব condition অনুযায়ী set করে দেওয়া হয়।','With an InDesign template, Excel or CSV data automatically creates many print-ready hang tags and labels with barcodes. Size, colour, barcode, QR and serial are set to your condition.');
+    } else if (priceQ) {
+      if (has(s,['custom','কাস্টম','macro','ম্যাক্রো','script','স্ক্রিপ্ট','hang tag','হ্যাং','design','ডিজাইন']))
+        R('Custom কাজের দাম কাজটা দেখে Emon নিজে confirm করবেন। Sample আর details email করুন। Excel template হলে দাম $5, $20, $50, ERP $100।','For custom work Emon confirms the price himself after seeing the job. Email your sample and details. Excel templates are $5, $20 and $50, ERP $100.');
+      else if (has(s,['excel','এক্সেল','template','টেমপ্লেট']))
+        R('Excel template-এর দাম $5, $20 আর $50, ERP package $100। Demo download করে আগে দেখতে পারবেন।','Excel templates are $5, $20 and $50, and the ERP package is $100. You can download a demo first.');
       else
-        reply = bn ? 'Custom কাজের দাম কাজটা দেখে Emon নিজে confirm করবেন। আপনার কাজের বিবরণ email করে দিন, তিনি জানিয়ে দেবেন।'
-                   : 'For custom work, Emon confirms the price himself after seeing the job. Please email your job details and he will reply.';
-    } else if (has(s, ['deadline', 'time', 'কত দিন', 'কতদিন', 'সময়', 'ডেডলাইন', 'delivery', 'ডেলিভারি', 'koto din', 'kotodin', 'kobe pabo'])) {
-      reply = bn ? 'ছোট কাজ সাধারণত 1 দিনে, আর বড় কাজ 3 থেকে 7 কর্মদিবসে delivery দেওয়া হয়।'
-                 : 'Small jobs usually take 1 day, and bigger jobs take 3 to 7 working days.';
-    } else if (has(s, ['order', 'অর্ডার', 'buy', 'কিনতে', 'start', 'শুরু', 'hire', 'কাজ দিতে', 'kaj dite', 'kaj korte chai', 'kinte chai'])) {
-      reply = bn ? 'কাজ শুরু করতে আপনার data বা sample আর কী লাগবে সেটা email করুন। Template হলে Excel page থেকে Order Now চাপলেই হবে।'
-                 : 'To start, email your data or sample and what you need. For a template, use Order Now on the Excel page.';
-    } else if (has(s, ['experience', 'অভিজ্ঞতা', 'who is', 'কে তিনি', 'about emon', 'সম্পর্কে জানতে', 'oviggota', 'koto bochor'])) {
-      reply = bn ? 'Emon Howlader একজন Senior Graphic Designer, 19 বছরের বেশি অভিজ্ঞতা—garments accessories design আর InDesign ও Excel automation-এ।'
-                 : 'Emon Howlader is a Senior Graphic Designer with 19+ years in garments accessories design and InDesign and Excel automation.';
-    } else if (has(s, ['contact', 'যোগাযোগ', 'email', 'ইমেইল', 'whatsapp', 'হোয়াটসঅ্যাপ', 'jogajog'])) {
-      reply = bn ? 'Email করুন ' + EMAIL + ' ঠিকানায়, অথবা page-এর WhatsApp button ব্যবহার করুন।'
-                 : 'Email ' + EMAIL + ', or use the WhatsApp button on this page.';
+        R('কোন কাজের দাম জানতে চান বলুন, InDesign automation, Excel automation, নাকি Illustrator script? সেই অনুযায়ী দাম বলছি।','Which work do you want the price for, InDesign automation, Excel automation, or Illustrator script? Tell me and I will tell you.');
+    } else if (has(s,['কি কি কাজ','কী কী কাজ','কি কাজ করো','কী কাজ','services','what do you do','what work','কাজ করো','সার্ভিস','offer'])) {
+      R('আমরা InDesign automation, Excel automation আর Illustrator script নিয়ে কাজ করি। আপনার আসলে কোন related কাজ দরকার, আমাকে বলুন, সেই অনুযায়ী বলছি।','We work with InDesign automation, Excel automation and Illustrator scripts. Which kind of work do you actually need? Tell me, and I will guide you accordingly.');
+    } else if (has(s,['হ্যাং ট্যাগ','hang tag']) && has(s,['লাগবে','need','৫০০০','5000','quantity'])) {
+      R('হ্যাঁ, hang tag-এর artwork আর data automation করা হয়। Printসহ লাগবে নাকি শুধু print-ready file, সেটা বলুন, আর style, size, barcode data পাঠান।','Yes, hang tag artwork and data automation is done. Tell me if you need printing included or only print-ready files, and send style, size and barcode data.');
+    } else if (has(s,['carton','কার্টন','polybag','পলিব্যাগ','woven','ওভেন','neck label','label design','লেবেল','garments accessories','designer','ডিজাইনার'])) {
+      R('হ্যাঁ, carton, polybag, woven label, neck labelসহ garments accessories design আর print-ready artwork করা হয়। আপনার sample আর size/colour details পাঠান।','Yes, garments accessories design and print-ready artwork is done, including carton, polybag, woven and neck labels. Send your sample and size/colour details.');
+    } else if (has(s,['experience','অভিজ্ঞতা','who is','কে তিনি','about emon','oviggota','koto bochor','কত বছর'])) {
+      R('Emon Howlader একজন Senior Graphic Designer, 19 বছরের বেশি অভিজ্ঞতা, garments accessories design আর InDesign ও Excel automation-এ।','Emon Howlader is a Senior Graphic Designer with 19+ years in garments accessories design and InDesign and Excel automation.');
+    } else if (has(s,['contact','যোগাযোগ','email','ইমেইল','whatsapp','হোয়াটসঅ্যাপ','jogajog','number','নম্বর'])) {
+      R('Email করুন ' + EMAIL + ' ঠিকানায়, অথবা page-এর WhatsApp button ব্যবহার করুন।','Email ' + EMAIL + ', or use the WhatsApp button on this page.');
+    } else if (has(s,['order','অর্ডার','কিনতে','hire','কাজ দিতে','kaj dite','kaj korte chai','kinte chai','start করবো','শুরু করবো','spreadsheet','কাজ আছে']) || hasW(s,['buy','start'])) {
+      R('কাজ শুরু করতে আপনার কি কাজ, sample/data আর কি লাগবে সেটা বলুন বা email করুন। Template হলে Excel page থেকে Order Now চাপলেই হবে। আপনার spreadsheet বা কাজের সমস্যাটা বলুন, আমি শুনছি।','To start, tell me your need or email your sample/data. For a template, use Order Now on the Excel page. Tell me about your spreadsheet or job problem, I am listening.');
+    } else if (has(s,['hello','হ্যালো','আসসালামু','salam']) || hasW(s,['hi'])) {
+      R('আসসালামু আলাইকুম! আমি সাহায্য করতে আছি। বলুন, আপনার কি লাগবে, কি সমস্যা face করছেন?','Hello! I am here to help. Tell me what you need and what problem you are facing.');
+      page=null;
     } else if (page) {
-      reply = bn ? 'হ্যাঁ, এই কাজটা Emon করেন। এই পেজটা একটু দেখুন—ওখানে বিস্তারিত আছে।'
-                 : 'Yes, Emon does this work. Please take a look at this page for details.';
-    } else if (has(s, ['hello', 'hi', 'হ্যালো', 'আসসালামু', 'salam'])) {
-      reply = bn ? 'আসসালামু আলাইকুম! আমি Emon-এর Voice Assistant। Hang tag, label, InDesign automation বা Excel template নিয়ে প্রশ্ন করুন।'
-                 : 'Hello! I am Emon\u2019s Voice Assistant. Ask me about hang tags, labels, InDesign automation or Excel templates.';
+      R('হ্যাঁ, এই কাজটা Emon করেন। আপনার কাজের বিবরণটা একটু বলুন, sample থাকলে পাঠান, তাহলে ঠিকভাবে বলতে পারবো।','Yes, Emon does this work. Tell me a little about your job and send a sample if you have one, then I can guide you properly.');
     } else {
-      reply = bn ? 'হ্যাঁ, আমি সাহায্য করতে ইচ্ছুক আছি। বলুন, আপনার কি লাগবে? কি সমস্যা face করছেন, কি চাচ্ছেন—একটু বিস্তারিত বলুন, তাহলে আপনার problem অনুযায়ী solution বলতে পারবো।'
-                 : 'Yes, I am happy to help. Tell me, what do you need? What problem are you facing and what are you looking for? Share a little detail and I will suggest the right solution.';
+      R('হ্যাঁ, আমি সাহায্য করতে ইচ্ছুক আছি। বলুন, আপনার কি লাগবে? কি সমস্যা face করছেন, কি চাচ্ছেন, একটু বিস্তারিত বলুন, তাহলে আপনার problem অনুযায়ী solution বলতে পারবো।','Yes, I am happy to help. Tell me, what do you need? What problem are you facing and what are you looking for? Share a little detail and I will suggest the right solution.');
       page = null;
     }
     return { reply: reply, page: page, lang: bn ? 'bn-BD' : 'en-US' };
