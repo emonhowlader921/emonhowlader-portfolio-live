@@ -46,7 +46,10 @@
   function localReply(text) {
     var bn = isBengali(text), s = (text || '').toLowerCase(), page = matchPage(text);
     var reply = null;
-    if (has(s, ['price', 'cost', 'দাম', 'কত টাকা', 'রেট', 'charge'])) {
+    if (has(s, ['script', 'স্ক্রিপ্ট', 'স্ক্রিপ্ট জেনারেট', 'automation script'])) {
+      reply = bn ? 'হ্যাঁ, InDesign, Excel আর Illustrator-এর script আপনার condition অনুযায়ী বানিয়ে দেওয়া হয়। এটা paid service, free নয়। আপনার total details বলুন বা email করুন—দাম কাজ দেখে Emon নিজে confirm করবেন।'
+                 : 'Yes, scripts for InDesign, Excel and Illustrator are made to your exact condition. This is a paid service, not free. Please share your total details by email, and Emon will confirm the price himself.';
+    } else if (has(s, ['price', 'cost', 'দাম', 'কত টাকা', 'রেট', 'charge'])) {
       if (has(s, ['excel', 'এক্সেল', 'template', 'টেমপ্লেট', 'macro', 'ম্যাক্রো']))
         reply = bn ? 'Excel template-এর দাম $5, $20 আর $50—ERP package $100। Demo download করে আগে দেখতে পারবেন।'
                    : 'Excel templates are $5, $20 and $50, and the ERP package is $100. You can download a demo first.';
