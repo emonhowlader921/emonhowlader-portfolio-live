@@ -114,7 +114,7 @@ function renderHtmlPage({ routePath, title, description, ogImage, extraFaq = [],
   const seoHeadBlock = `
     <title>${escapeHtml(title)}</title>
     <meta name="description" content="${escapeHtml(description)}" />
-    <style data-prerender-flash-fix>html,body{background:#04101f}main[data-prerender]{position:fixed;inset:0;background:#04101f;color:#9fd8ef;padding:48px;font-family:system-ui;overflow:hidden;z-index:1}</style>
+    <style data-prerender-flash-fix>html,body{background:#04101f}main[data-prerender]{position:fixed;inset:0;background:#04101f;color:transparent;opacity:0;pointer-events:none;overflow:hidden;z-index:1}</style>
     <meta name="keywords" content="${escapeHtml(seo.keywords)}" />
     <link rel="canonical" href="${escapeHtml(canonicalUrl)}" />
     <meta property="og:title" content="${escapeHtml(title)}" />
