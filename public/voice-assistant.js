@@ -50,7 +50,7 @@
   function buildReply(text, bnOverride) {
     var bn = bnOverride !== undefined ? bnOverride : isBengali(text), s = (text || '').toLowerCase(), page = matchPage(text);
     var reply = null;
-    if (has(s, ['কি কি কাজ', 'কী কী কাজ', 'কি কাজ করো', 'কী কাজ', 'services', 'what do you do', 'what work', 'কাজ করো', 'সার্ভিস'])) {
+    if (!has(s, ['indesign','ইনডিজাইন','template','টেমপ্লেট']) && has(s, ['কি কি কাজ', 'কী কী কাজ', 'কি কাজ করো', 'কী কাজ', 'services', 'what do you do', 'what work', 'কাজ করো', 'সার্ভিস'])) {
       reply = bn ? 'আমরা graphic design আর garments accessories design করি—hang tag, woven label, care label, barcode/QR, carton/polybag artwork। সাথে Excel থেকে InDesign automation, InDesign/Excel/Illustrator script, আর Excel macro template বানাই। কোনটা নিয়ে জানতে চান বলুন।'
                  : 'We do graphic design and garments accessories design: hang tags, woven labels, care labels, barcode/QR, carton and polybag artwork. We also build Excel to InDesign automation, InDesign, Excel and Illustrator scripts, and Excel macro templates. Which one would you like to know about?';
     } else if (has(s, ['indesign template', 'ইনডিজাইন টেমপ্লেট', 'template নিয়ে', 'টেমপ্লেট নিয়ে'])) {
