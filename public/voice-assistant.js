@@ -119,10 +119,10 @@
   /* ---------- UI ---------- */
   var css = document.createElement('style');
   css.textContent =
-    '#va-btn{position:fixed;right:14px;bottom:84px;z-index:9998;display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#0b2a5b,#0891b2);color:#fff;border:1px solid rgba(103,232,249,.6);border-radius:999px;padding:8px 13px;font:600 13px system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 28px rgba(8,145,178,.45)}' +
+    '#va-btn{position:fixed;right:14px;bottom:18px;z-index:9998;display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#0b2a5b,#0891b2);color:#fff;border:1px solid rgba(103,232,249,.6);border-radius:999px;padding:8px 13px;font:600 13px system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 28px rgba(8,145,178,.45)}' +
     '#va-btn:hover{filter:brightness(1.15)}#va-btn .va-dot{width:10px;height:10px;border-radius:50%;background:#22d3ee;animation:vaPulse 1.6s infinite}' +
     '@keyframes vaPulse{0%,100%{opacity:1}50%{opacity:.3}}' +
-    '#va-panel{position:fixed;right:18px;bottom:160px;z-index:9999;width:min(380px,calc(100vw - 36px));max-height:min(560px,calc(100vh - 190px));display:none;flex-direction:column;background:#071a38;color:#eaf6ff;border:1px solid rgba(103,232,249,.45);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.55);font:400 15px/1.5 system-ui,sans-serif;overflow:hidden}' +
+    '#va-panel{position:fixed;right:14px;bottom:70px;z-index:9999;width:min(380px,calc(100vw - 36px));max-height:min(560px,calc(100vh - 190px));display:none;flex-direction:column;background:#071a38;color:#eaf6ff;border:1px solid rgba(103,232,249,.45);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.55);font:400 15px/1.5 system-ui,sans-serif;overflow:hidden}' +
     '#va-panel.open{display:flex}' +
     '#va-head{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:linear-gradient(135deg,#0b2a5b,#0e7490)}' +
     '#va-head b{font-size:16px}#va-head small{display:block;opacity:.85;font-weight:400}' +
@@ -160,6 +160,11 @@
     '<button id="va-send" type="submit" aria-label="Send">➤</button></form>' +
     '<div id="va-foot"><button id="va-replay" type="button" aria-label="Hear reply again" style="flex:0 0 48px;background:rgba(255,255,255,.08);color:#a5f3fc;border:1px solid rgba(103,232,249,.4);border-radius:999px;padding:9px;cursor:pointer;font-size:16px">🔊</button><button id="va-mail" type="button">✉️ Send this chat to Emon by email</button></div>';
   document.body.appendChild(panel);
+  [btn,panel].forEach(function(n){
+    n.addEventListener('mouseenter',function(){document.querySelectorAll('body>*').forEach(function(el){if(el===btn||el===panel)return;var cs=getComputedStyle(el);if(cs.position==='fixed'&&el.offsetWidth<220&&el.offsetHeight<220&&(parseInt(cs.zIndex||0)>900||cs.pointerEvents==='none')){el.dataset.vaHidden='1';el.style.visibility='hidden';}});});
+    n.addEventListener('mouseleave',function(){document.querySelectorAll('[data-va-hidden]').forEach(function(el){el.style.visibility='';delete el.dataset.vaHidden;});});
+  });
+  var cst=document.createElement('style');cst.textContent='#va-btn,#va-panel,#va-panel *{cursor:pointer!important} #va-input{cursor:text!important}';document.head.appendChild(cst);
 
   var msgs = panel.querySelector('#va-msgs'), status = panel.querySelector('#va-status');
   var input = panel.querySelector('#va-input'), micBtn = panel.querySelector('#va-mic');
