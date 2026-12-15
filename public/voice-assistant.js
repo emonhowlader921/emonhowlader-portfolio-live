@@ -85,7 +85,7 @@
   /* ---------- UI ---------- */
   var css = document.createElement('style');
   css.textContent =
-    '#va-btn{position:fixed;right:18px;bottom:92px;z-index:9998;display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#0b2a5b,#0891b2);color:#fff;border:1px solid rgba(103,232,249,.6);border-radius:999px;padding:12px 18px;font:600 15px system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 28px rgba(8,145,178,.45)}' +
+    '#va-btn{position:fixed;right:14px;bottom:84px;z-index:9998;display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#0b2a5b,#0891b2);color:#fff;border:1px solid rgba(103,232,249,.6);border-radius:999px;padding:8px 13px;font:600 13px system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 28px rgba(8,145,178,.45)}' +
     '#va-btn:hover{filter:brightness(1.15)}#va-btn .va-dot{width:10px;height:10px;border-radius:50%;background:#22d3ee;animation:vaPulse 1.6s infinite}' +
     '@keyframes vaPulse{0%,100%{opacity:1}50%{opacity:.3}}' +
     '#va-panel{position:fixed;right:18px;bottom:160px;z-index:9999;width:min(380px,calc(100vw - 36px));max-height:min(560px,calc(100vh - 190px));display:none;flex-direction:column;background:#071a38;color:#eaf6ff;border:1px solid rgba(103,232,249,.45);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.55);font:400 15px/1.5 system-ui,sans-serif;overflow:hidden}' +
@@ -130,7 +130,7 @@
   var msgs = panel.querySelector('#va-msgs'), status = panel.querySelector('#va-status');
   var input = panel.querySelector('#va-input'), micBtn = panel.querySelector('#va-mic');
   var transcript = [], greeted = false, recog = null, listening = false;
-  var micLang = /^bn/i.test(navigator.language || '') ? 'bn-BD' : 'en-US';
+  var micLang = 'bn-BD';
   var langBtn = panel.querySelector('#va-lang');
   function paintLang(){ langBtn.textContent = micLang === 'bn-BD' ? 'বাংলা 🎙️' : 'English 🎙️'; }
   paintLang();
@@ -168,15 +168,18 @@
       speak(r.reply, r.lang);
       status.textContent = '';
     };
-    status.textContent = local.lang.indexOf('bn') === 0 ? 'ভাবছি…' : 'Thinking…';
+    /* Reply + speak immediately (inside the tap gesture) so browser voice is not blocked. */
+    done(local);
     fetch('/api/voice-chat', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ message: text.slice(0, 500), lang: local.lang })
     }).then(function (res) { return res.ok ? res.json() : null; })
       .then(function (data) {
-        if (data && data.reply) done({ reply: String(data.reply).slice(0, 800), page: matchPage(text) || local.page, lang: local.lang });
-        else done(local);
-      }).catch(function () { done(local); });
+        if (data && data.reply && String(data.reply) !== local.reply) {
+          addMsg(String(data.reply).slice(0, 800), 'bot');
+          speak(String(data.reply).slice(0, 800), local.lang);
+        }
+      }).catch(function () {});
   }
   function submitText(text) {
     text = (text || '').trim(); if (!text) return;
@@ -184,7 +187,7 @@
   }
 
   btn.addEventListener('click', function () {
-    panel.classList.toggle('open');
+    panel.classList.toggle('open'); try{var pu=new SpeechSynthesisUtterance('');speechSynthesis.speak(pu);}catch(e){}
     if (panel.classList.contains('open') && !greeted) {
       greeted = true;
       addMsg('Hello! / আসসালামু আলাইকুম! 🎙️ Press the mic and speak, or type. Bengali or English — I reply in your language, in voice. Ask about hang tags, labels, InDesign automation or Excel templates.', 'bot');
@@ -228,7 +231,7 @@
     recog.onerror = function (e) {
       status.textContent = e.error === 'not-allowed'
         ? 'Microphone permission denied — allow mic or type instead. / Mic permission দিন, নাহলে লিখুন।'
-        : 'Could not hear clearly — try again or type. / আবার বলুন বা লিখুন।';
+        : 'Mic error: '+e.error+' — Chrome/Edge browser-e try korun, ba likhe pathan. / আবার বলুন বা লিখুন।';
     };
     recog.onend = function () { listening = false; micBtn.classList.remove('listening'); };
     try { recog.start(); } catch (e) { status.textContent = 'Mic could not start — please type.'; }
