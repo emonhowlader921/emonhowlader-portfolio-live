@@ -62,7 +62,7 @@
     } else if (has(s, ['অটোমেশনটা', 'automation কিভাবে', 'কিভাবে বানাও', 'কীভাবে বানাও'])) {
       reply = bn ? 'আমরা প্রথমে আপনার কাজটা বুঝি, তারপর InDesign template আর script বানাই যাতে Excel data নিজে নিজে design-এ বসে যায়। Test করে দেখিয়ে তারপর delivery দিই।'
                  : 'First we understand your job, then build the InDesign template and script so Excel data flows into the design by itself. We test it, show you, then deliver.';
-    } else if (has(s, ['indesign এর কি', 'indesign-এর কি', 'indesign কি কি'])) {
+    } else if (has(s, ['indesign','ইনডিজাইন']) && has(s, ['কি কি','কী কী','কি কাজ','নিয়ে','what']) && !has(s,['template','টেমপ্লেট','feature','ফিচার'])) {
       reply = bn ? 'InDesign-এ আমরা hang tag, label, barcodeসহ print-ready artwork করি, Excel থেকে data merge করে bulk file বানাই, আর template/script দিয়ে পুরো কাজটা automation করি।'
                  : 'In InDesign we make print-ready hang tags and labels with barcodes, merge Excel data for bulk files, and automate the whole job with templates and scripts.';
     } else     if (!has(s, ['indesign','ইনডিজাইন','template','টেমপ্লেট']) && has(s, ['কি কি কাজ', 'কী কী কাজ', 'কি কাজ করো', 'কী কাজ', 'services', 'what do you do', 'what work', 'কাজ করো', 'সার্ভিস'])) {
