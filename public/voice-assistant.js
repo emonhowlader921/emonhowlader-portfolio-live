@@ -206,7 +206,7 @@
       lastSpoken = { text: text, lang: lang, fallbackText: fallbackText };
       var go = function () {
         var u = new SpeechSynthesisUtterance(useText);
-        u.lang = useLang; u.pitch = 1.15; u.rate = 0.95; /* sweet, soft voice */
+        u.lang = useLang; u.pitch = 1.05; u.rate = 0.92; /* sweet, soft voice */
         if (v) u.voice = v;
         u.onerror = function (e) {
           if (e.error && e.error !== 'interrupted' && e.error !== 'canceled')
