@@ -50,7 +50,16 @@
   function buildReply(text, bnOverride) {
     var bn = bnOverride !== undefined ? bnOverride : isBengali(text), s = (text || '').toLowerCase(), page = matchPage(text);
     var reply = null;
-    if (has(s, ['script', 'স্ক্রিপ্ট', 'স্ক্রিপ্ট জেনারেট', 'automation script'])) {
+    if (has(s, ['কি কি কাজ', 'কী কী কাজ', 'কি কাজ করো', 'কী কাজ', 'services', 'what do you do', 'what work', 'কাজ করো', 'সার্ভিস'])) {
+      reply = bn ? 'আমরা graphic design আর garments accessories design করি—hang tag, woven label, care label, barcode/QR, carton/polybag artwork। সাথে Excel থেকে InDesign automation, InDesign/Excel/Illustrator script, আর Excel macro template বানাই। কোনটা নিয়ে জানতে চান বলুন।'
+                 : 'We do graphic design and garments accessories design: hang tags, woven labels, care labels, barcode/QR, carton and polybag artwork. We also build Excel to InDesign automation, InDesign, Excel and Illustrator scripts, and Excel macro templates. Which one would you like to know about?';
+    } else if (has(s, ['indesign template', 'ইনডিজাইন টেমপ্লেট', 'template নিয়ে', 'টেমপ্লেট নিয়ে'])) {
+      reply = bn ? 'InDesign template দিয়ে Excel/CSV data থেকে একসাথে অনেক hang tag, label, barcodeসহ print-ready file auto তৈরি হয়। Template-এ size, colour, barcode, QR, serial number—সব condition অনুযায়ী set করে দেওয়া হয়, যাতে manual কাজ ছাড়াই bulk কাজ হয়। এই পেজটা একটু দেখুন।'
+                 : 'With an InDesign template, Excel or CSV data automatically creates many print-ready hang tags and labels with barcodes. Size, colour, barcode, QR and serial numbers are set to your condition, so bulk work happens without manual typing. Please take a look at this page.';
+    } else if (has(s, ['hang tag', 'হ্যাং ট্যাগ']) && has(s, ['automation', 'help', 'কীভাবে', 'কিভাবে', 'সুবিধা'])) {
+      reply = bn ? 'Hang tag automation-এ Excel-এর data—style, size, price, barcode—সরাসরি InDesign template-এ বসে যায়। একবার template তৈরি হলে শত শত tag ভুল ছাড়া, দ্রুত print-ready হয়। এই পেজটা একটু দেখুন।'
+                 : 'In hang tag automation, Excel data like style, size, price and barcode flows straight into the InDesign template. Once the template is ready, hundreds of tags become print-ready quickly and without typing mistakes. Please take a look at this page.';
+    } else     if (has(s, ['script', 'স্ক্রিপ্ট', 'স্ক্রিপ্ট জেনারেট', 'automation script'])) {
       reply = bn ? 'হ্যাঁ, InDesign, Excel আর Illustrator-এর script আপনার condition অনুযায়ী বানিয়ে দেওয়া হয়। এটা paid service, free নয়। আপনার total details বলুন বা email করুন—দাম কাজ দেখে Emon নিজে confirm করবেন।'
                  : 'Yes, scripts for InDesign, Excel and Illustrator are made to your exact condition. This is a paid service, not free. Please share your total details by email, and Emon will confirm the price himself.';
     } else if (has(s, ['price', 'cost', 'দাম', 'কত টাকা', 'রেট', 'charge', 'dam', 'koto taka', 'rate koto'])) {
