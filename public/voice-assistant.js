@@ -88,8 +88,8 @@
       reply = bn ? 'আসসালামু আলাইকুম! আমি Emon-এর Voice Assistant। Hang tag, label, InDesign automation বা Excel template নিয়ে প্রশ্ন করুন।'
                  : 'Hello! I am Emon\u2019s Voice Assistant. Ask me about hang tags, labels, InDesign automation or Excel templates.';
     } else {
-      reply = bn ? 'বুঝেছি। Design, InDesign automation, Excel automation—এই related যেকোনো প্রশ্ন করুন, আমি answer দেবো। আপনার কাজটা একটু বিস্তারিত বলুন, তাহলে ঠিকভাবে সাহায্য করতে পারবো।'
-                 : 'Understood. Ask me anything related to design, InDesign automation or Excel automation and I will answer. Please tell me a little more about your job so I can help properly.';
+      reply = bn ? 'হ্যাঁ, আমি সাহায্য করতে ইচ্ছুক আছি। বলুন, আপনার কি লাগবে? কি সমস্যা face করছেন, কি চাচ্ছেন—একটু বিস্তারিত বলুন, তাহলে আপনার problem অনুযায়ী solution বলতে পারবো।'
+                 : 'Yes, I am happy to help. Tell me, what do you need? What problem are you facing and what are you looking for? Share a little detail and I will suggest the right solution.';
       page = null;
     }
     return { reply: reply, page: page, lang: bn ? 'bn-BD' : 'en-US' };
@@ -239,7 +239,7 @@
     panel.classList.toggle('open'); try{var pu=new SpeechSynthesisUtterance('');speechSynthesis.speak(pu);}catch(e){}
     if (panel.classList.contains('open') && !greeted) {
       greeted = true;
-      addMsg('Hello! / আসসালামু আলাইকুম! 🎙️ Press the mic and speak, or type. Bengali or English — I reply in your language, in voice. Ask about hang tags, labels, InDesign automation or Excel templates.', 'bot');
+      addMsg('আসসালামু আলাইকুম! আমি সাহায্য করতে আছি। বলুন, আপনার কি লাগবে? কি সমস্যা face করছেন, কি চাচ্ছেন—ধীরে ধীরে বলুন, আমি শুনছি। / Hello! I am here to help. Tell me what you need and what problem you are facing.', 'bot');
       speak(micLang === 'bn-BD' ? 'আসসালামু আলাইকুম! আমি Emon-এর Voice Assistant। Hang tag, label, InDesign automation বা Excel template নিয়ে প্রশ্ন করুন।' : 'Hello! I am Emon\u2019s Voice Assistant. Ask me about hang tags, labels, InDesign automation or Excel templates.', micLang, 'Hello! I am Emon\u2019s Voice Assistant. Ask me about hang tags, labels, InDesign automation or Excel templates.');
     }
     if (panel.classList.contains('open')) input.focus();
