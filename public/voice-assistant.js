@@ -30,7 +30,11 @@
       url: '/faq/', title: 'FAQ — How Work Starts' }
   ];
 
-  function isBengali(t) { return /[\u0980-\u09FF]/.test(t || ''); }
+  function isBengali(t) {
+    if (/[\u0980-\u09FF]/.test(t || '')) return true;
+    /* Banglish typing (e.g. "dam koto", "kaj korte chai") is Bengali too. */
+    return /\b(dam|koto|taka|kaj|korte|chai|lagbe|hobe|koren|korbo|amar|apnar|kivabe|kobe|din|mas|bochor|oviggota|jogajog|script banan|baniye|dekhun|bolun|assalamu)\b/i.test(t || '');
+  }
   function matchPage(t) {
     var s = (t || '').toLowerCase();
     for (var i = 0; i < PAGES.length; i++)
@@ -43,29 +47,29 @@
     return false;
   }
 
-  function localReply(text) {
-    var bn = isBengali(text), s = (text || '').toLowerCase(), page = matchPage(text);
+  function buildReply(text, bnOverride) {
+    var bn = bnOverride !== undefined ? bnOverride : isBengali(text), s = (text || '').toLowerCase(), page = matchPage(text);
     var reply = null;
     if (has(s, ['script', 'স্ক্রিপ্ট', 'স্ক্রিপ্ট জেনারেট', 'automation script'])) {
       reply = bn ? 'হ্যাঁ, InDesign, Excel আর Illustrator-এর script আপনার condition অনুযায়ী বানিয়ে দেওয়া হয়। এটা paid service, free নয়। আপনার total details বলুন বা email করুন—দাম কাজ দেখে Emon নিজে confirm করবেন।'
                  : 'Yes, scripts for InDesign, Excel and Illustrator are made to your exact condition. This is a paid service, not free. Please share your total details by email, and Emon will confirm the price himself.';
-    } else if (has(s, ['price', 'cost', 'দাম', 'কত টাকা', 'রেট', 'charge'])) {
+    } else if (has(s, ['price', 'cost', 'দাম', 'কত টাকা', 'রেট', 'charge', 'dam', 'koto taka', 'rate koto'])) {
       if (has(s, ['excel', 'এক্সেল', 'template', 'টেমপ্লেট', 'macro', 'ম্যাক্রো']))
         reply = bn ? 'Excel template-এর দাম $5, $20 আর $50—ERP package $100। Demo download করে আগে দেখতে পারবেন।'
                    : 'Excel templates are $5, $20 and $50, and the ERP package is $100. You can download a demo first.';
       else
         reply = bn ? 'Custom কাজের দাম কাজটা দেখে Emon নিজে confirm করবেন। আপনার কাজের বিবরণ email করে দিন, তিনি জানিয়ে দেবেন।'
                    : 'For custom work, Emon confirms the price himself after seeing the job. Please email your job details and he will reply.';
-    } else if (has(s, ['deadline', 'time', 'কত দিন', 'কতদিন', 'সময়', 'ডেডলাইন', 'delivery', 'ডেলিভারি'])) {
+    } else if (has(s, ['deadline', 'time', 'কত দিন', 'কতদিন', 'সময়', 'ডেডলাইন', 'delivery', 'ডেলিভারি', 'koto din', 'kotodin', 'kobe pabo'])) {
       reply = bn ? 'ছোট কাজ সাধারণত 1 দিনে, আর বড় কাজ 3 থেকে 7 কর্মদিবসে delivery দেওয়া হয়।'
                  : 'Small jobs usually take 1 day, and bigger jobs take 3 to 7 working days.';
-    } else if (has(s, ['order', 'অর্ডার', 'buy', 'কিনতে', 'start', 'শুরু', 'hire', 'কাজ দিতে'])) {
+    } else if (has(s, ['order', 'অর্ডার', 'buy', 'কিনতে', 'start', 'শুরু', 'hire', 'কাজ দিতে', 'kaj dite', 'kaj korte chai', 'kinte chai'])) {
       reply = bn ? 'কাজ শুরু করতে আপনার data বা sample আর কী লাগবে সেটা email করুন। Template হলে Excel page থেকে Order Now চাপলেই হবে।'
                  : 'To start, email your data or sample and what you need. For a template, use Order Now on the Excel page.';
-    } else if (has(s, ['experience', 'অভিজ্ঞতা', 'who is', 'কে তিনি', 'about emon', 'সম্পর্কে জানতে'])) {
+    } else if (has(s, ['experience', 'অভিজ্ঞতা', 'who is', 'কে তিনি', 'about emon', 'সম্পর্কে জানতে', 'oviggota', 'koto bochor'])) {
       reply = bn ? 'Emon Howlader একজন Senior Graphic Designer, 19 বছরের বেশি অভিজ্ঞতা—garments accessories design আর InDesign ও Excel automation-এ।'
                  : 'Emon Howlader is a Senior Graphic Designer with 19+ years in garments accessories design and InDesign and Excel automation.';
-    } else if (has(s, ['contact', 'যোগাযোগ', 'email', 'ইমেইল', 'whatsapp', 'হোয়াটসঅ্যাপ'])) {
+    } else if (has(s, ['contact', 'যোগাযোগ', 'email', 'ইমেইল', 'whatsapp', 'হোয়াটসঅ্যাপ', 'jogajog'])) {
       reply = bn ? 'Email করুন ' + EMAIL + ' ঠিকানায়, অথবা page-এর WhatsApp button ব্যবহার করুন।'
                  : 'Email ' + EMAIL + ', or use the WhatsApp button on this page.';
     } else if (page) {
@@ -80,6 +84,12 @@
       page = null;
     }
     return { reply: reply, page: page, lang: bn ? 'bn-BD' : 'en-US' };
+  }
+  function localReply(text) {
+    var r = buildReply(text);
+    /* English spoken fallback for devices with no Bengali voice installed. */
+    r.speakFallback = r.lang.indexOf('bn') === 0 ? buildReply(text, false).reply : null;
+    return r;
   }
 
   /* ---------- UI ---------- */
@@ -124,7 +134,7 @@
     '<form id="va-form"><button id="va-mic" type="button" aria-label="Speak">🎙️</button>' +
     '<input id="va-input" type="text" maxlength="500" placeholder="Speak or type… / বলুন বা লিখুন…" autocomplete="off">' +
     '<button id="va-send" type="submit" aria-label="Send">➤</button></form>' +
-    '<div id="va-foot"><button id="va-mail" type="button">✉️ Send this chat to Emon by email</button></div>';
+    '<div id="va-foot"><button id="va-replay" type="button" aria-label="Hear reply again" style="flex:0 0 48px;background:rgba(255,255,255,.08);color:#a5f3fc;border:1px solid rgba(103,232,249,.4);border-radius:999px;padding:9px;cursor:pointer;font-size:16px">🔊</button><button id="va-mail" type="button">✉️ Send this chat to Emon by email</button></div>';
   document.body.appendChild(panel);
 
   var msgs = panel.querySelector('#va-msgs'), status = panel.querySelector('#va-status');
@@ -149,18 +159,45 @@
     msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight;
     transcript.push('Assistant showed page: ' + page.title + ' (' + page.url + ')');
   }
-  function speak(text, lang) {
+  var lastSpoken = null;
+  function speak(text, lang, fallbackText) {
     try {
-      if (!('speechSynthesis' in window)) return;
-      speechSynthesis.cancel();
-      var u = new SpeechSynthesisUtterance(text); u.lang = lang;
-      u.pitch = 1.15; u.rate = 0.95; /* sweet, soft voice */
+      if (!('speechSynthesis' in window)) {
+        status.textContent = 'এই browser-এ voice reply চলবে না, লেখা reply দেখুন।';
+        return;
+      }
       var voices = speechSynthesis.getVoices() || [];
       var pool = voices.filter(function (x) { return x.lang && x.lang.toLowerCase().indexOf(lang.slice(0, 2)) === 0; });
       var sweet = pool.filter(function (x) { return /female|woman|zira|aria|jenny|samantha|google.*(বাংলা|bengali|english)|microsoft.*(aria|jenny|zira)/i.test(x.name); })[0];
       var v = sweet || pool[0];
-      if (v) u.voice = v;
-      speechSynthesis.speak(u);
+      var useText = text, useLang = lang;
+      if (!v && lang.indexOf('bn') === 0 && fallbackText) {
+        /* Many Windows PCs have no Bengali voice: Bengali text then stays
+           silent. Speak the English version instead, keep Bengali on screen. */
+        useText = fallbackText; useLang = 'en-US';
+        var enPool = voices.filter(function (x) { return x.lang && x.lang.toLowerCase().indexOf('en') === 0; });
+        v = enPool.filter(function (x) { return /female|zira|aria|jenny|samantha/i.test(x.name); })[0] || enPool[0];
+        status.textContent = 'এই device-এ বাংলা voice নেই, তাই voice-এ English বলছি, লেখা বাংলাতেই আছে।';
+      }
+      lastSpoken = { text: text, lang: lang, fallbackText: fallbackText };
+      var go = function () {
+        var u = new SpeechSynthesisUtterance(useText);
+        u.lang = useLang; u.pitch = 1.15; u.rate = 0.95; /* sweet, soft voice */
+        if (v) u.voice = v;
+        u.onerror = function (e) {
+          if (e.error && e.error !== 'interrupted' && e.error !== 'canceled')
+            status.textContent = 'Voice শোনা যাচ্ছে না (' + e.error + ') — লেখা reply দেখুন, বা 🔊 চেপে আবার শুনুন।';
+        };
+        try { speechSynthesis.resume(); } catch (e) {}
+        speechSynthesis.speak(u);
+      };
+      if (speechSynthesis.speaking || speechSynthesis.pending) {
+        speechSynthesis.cancel();
+        /* Chrome drops an utterance spoken in the same tick as cancel(). */
+        setTimeout(go, 80);
+      } else {
+        go();
+      }
     } catch (e) { /* text reply already shown */ }
   }
   function answer(text) {
@@ -168,8 +205,8 @@
     var done = function (r) {
       addMsg(r.reply, 'bot');
       if (r.page) addCard(r.page, r.lang.indexOf('bn') === 0);
-      speak(r.reply, r.lang);
       status.textContent = '';
+      speak(r.reply, r.lang, r.speakFallback);
     };
     /* Reply + speak immediately (inside the tap gesture) so browser voice is not blocked. */
     done(local);
@@ -180,7 +217,7 @@
       .then(function (data) {
         if (data && data.reply && String(data.reply) !== local.reply) {
           addMsg(String(data.reply).slice(0, 800), 'bot');
-          speak(String(data.reply).slice(0, 800), local.lang);
+          speak(String(data.reply).slice(0, 800), local.lang, null);
         }
       }).catch(function () {});
   }
@@ -194,6 +231,7 @@
     if (panel.classList.contains('open') && !greeted) {
       greeted = true;
       addMsg('Hello! / আসসালামু আলাইকুম! 🎙️ Press the mic and speak, or type. Bengali or English — I reply in your language, in voice. Ask about hang tags, labels, InDesign automation or Excel templates.', 'bot');
+      speak(micLang === 'bn-BD' ? 'আসসালামু আলাইকুম! আমি Emon-এর Voice Assistant। Hang tag, label, InDesign automation বা Excel template নিয়ে প্রশ্ন করুন।' : 'Hello! I am Emon\u2019s Voice Assistant. Ask me about hang tags, labels, InDesign automation or Excel templates.', micLang, 'Hello! I am Emon\u2019s Voice Assistant. Ask me about hang tags, labels, InDesign automation or Excel templates.');
     }
     if (panel.classList.contains('open')) input.focus();
   });
@@ -239,5 +277,12 @@
     recog.onend = function () { listening = false; micBtn.classList.remove('listening'); };
     try { recog.start(); } catch (e) { status.textContent = 'Mic could not start — please type.'; }
   });
-  if ('speechSynthesis' in window) speechSynthesis.getVoices();
+  panel.querySelector('#va-replay').addEventListener('click', function () {
+    if (lastSpoken) speak(lastSpoken.text, lastSpoken.lang, lastSpoken.fallbackText);
+    else speak(micLang === 'bn-BD' ? 'আসসালামু আলাইকুম! আমি Emon-এর Voice Assistant।' : 'Hello! I am Emon\u2019s Voice Assistant.', micLang, 'Hello! I am Emon\u2019s Voice Assistant. Ask about hang tags, labels, InDesign automation or Excel templates.');
+  });
+  if ('speechSynthesis' in window) {
+    speechSynthesis.getVoices();
+    speechSynthesis.onvoiceschanged = function () { speechSynthesis.getVoices(); };
+  }
 })();
