@@ -71,14 +71,24 @@ function buildJsonLd(canonicalUrl, extraFaq = [], includeGlobalFaq = false) {
           addressRegion: 'Dhaka & Gazipur',
           addressCountry: 'BD',
         },
+        description: 'Senior Graphic Designer with 19+ years in garments accessories design and automation: hang tags, woven, neck and care labels, barcode/QR/Data Matrix, Excel to InDesign data merge, and pre-press print production for apparel factories in Bangladesh and worldwide. Founder of Smart Automation by Emon; teaches Excel and automation in Bengali.',
         knowsAbout: [
-          'Garments Accessories Design',
-          'Hang Tag Design',
-          'Woven & Care Label Design',
-          'Excel to InDesign Data Merge',
-          'Barcode & QR Variable Data',
+          'Garments Accessories Design and Automation',
+          'InDesign Automation Service',
+          'Excel to InDesign Automation for Hang Tags and Labels',
+          'Hang Tag and Care Label Artwork Design',
+          'Woven Label, Neck Label and Size Label Design',
+          'Apparel Trim Prepress Artwork',
+          'Barcode, QR and Data Matrix Variable Data',
+          'Custom Excel Macro Templates for Small Business',
           'Pre-press Print Production',
         ],
+      },
+      {
+        '@type': 'ProfilePage',
+        name: `${seo.ownerName} — ${seo.siteName}`,
+        url: `${baseUrl}/`,
+        mainEntity: { '@type': 'Person', name: seo.ownerName, url: `${baseUrl}/` },
       },
       {
         '@type': 'ProfessionalService',
@@ -144,15 +154,27 @@ function writeRouteFile(routePath, html) {
   fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf8');
 }
 
+// Professional internal linking: every sitemap route is crawlably linked from
+// every prerendered page with descriptive anchor text (no orphan pages).
+const anchorText = {
+  'graphic-design': 'Graphic Designer for Garments Accessories',
+  'garments-accessories-design': 'Hang Tag and Care Label Artwork Design',
+  'excel-automation': 'Custom Excel Macro Templates for Small Business',
+  'indesign-automation': 'InDesign Automation Service',
+  'pre-press-print-production': 'Apparel Trim Prepress Artwork',
+  'bangladesh-apparel-trim-prepress-guide': 'Garments Accessories Label Design Service in Bangladesh',
+  'excel-to-indesign-automation-hang-tag-label': 'Excel to InDesign Automation for Hang Tags and Labels',
+};
 const navLinksHtml = `
-  <nav aria-label="Services and Guides">
+  <nav aria-label="Services, guides and journal">
+    <h2>Explore Emon Howlader — Garments Accessories Design and Automation</h2>
     <ul>
-      <li><a href="/">Home</a></li>
-      <li><a href="/faq/">FAQ</a></li>
-      <li><a href="/excel/">Excel Automation</a></li>
-      ${services.map((s) => `<li><a href="/services/${escapeHtml(s.slug)}/">${escapeHtml(s.title)}</a></li>`).join('\n')}
+      <li><a href="/">Emon Howlader — Garments Accessories Design and Automation</a></li>
+      ${services.map((s) => `<li><a href="/services/${escapeHtml(s.slug)}/">${escapeHtml(anchorText[s.slug] || s.title)}</a></li>`).join('\n')}
+      ${pages.map((p) => `<li><a href="/${escapeHtml(p.slug)}/">${escapeHtml(anchorText[p.slug] || p.title)}</a></li>`).join('\n')}
+      <li><a href="/excel/">Excel Automation Templates with Macros — Download Demos</a></li>
+      <li><a href="/faq/">How to Generate Hang Tags from Excel — FAQ</a></li>
       ${journal.map((p) => `<li><a href="/journal/${escapeHtml(p.slug)}/">${escapeHtml(p.title)}</a></li>`).join('\n')}
-      ${pages.map((p) => `<li><a href="/${escapeHtml(p.slug)}/">${escapeHtml(p.title)}</a></li>`).join('\n')}
     </ul>
   </nav>
 `;
@@ -163,6 +185,7 @@ const routes = [];
 const homeFallback = `
   <main data-prerender="seo-fallback">
     <h1>${escapeHtml(seo.ownerName)} — ${escapeHtml(seo.role)} with 19+ Years in Bangladesh</h1>
+    <p>Emon Howlader is a Senior Graphic Designer with 19+ years of experience in garments accessories design and automation in Bangladesh. He designs hang tags, woven, neck and care labels, barcode and QR labels, and carton and polybag artwork, and builds Excel to InDesign automation that generates bulk print-ready labels from spreadsheet data. He works directly with apparel and accessories factories in Dhaka, Gazipur and worldwide, and teaches Excel and automation in Bengali as Smart Automation by Emon.</p>
     <p>${escapeHtml(seo.metaDescription)}</p>
     <section>
       <h2>Services for Garment &amp; Accessories Factories in Dhaka and Gazipur</h2>
@@ -311,6 +334,27 @@ routes.push({ path: '/excel/', priority: '0.9', changefreq: 'weekly' });
 
 // Generate dynamic dist/robots.txt & dist/sitemap.xml
 const robotsTxt = `User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+# AI search crawlers (search visibility only)
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+User-agent: Bingbot
 Allow: /
 Disallow: /admin/
 Disallow: /api/
