@@ -154,8 +154,11 @@
       if (!('speechSynthesis' in window)) return;
       speechSynthesis.cancel();
       var u = new SpeechSynthesisUtterance(text); u.lang = lang;
+      u.pitch = 1.15; u.rate = 0.95; /* sweet, soft voice */
       var voices = speechSynthesis.getVoices() || [];
-      var v = voices.filter(function (x) { return x.lang && x.lang.toLowerCase().indexOf(lang.slice(0, 2)) === 0; })[0];
+      var pool = voices.filter(function (x) { return x.lang && x.lang.toLowerCase().indexOf(lang.slice(0, 2)) === 0; });
+      var sweet = pool.filter(function (x) { return /female|woman|zira|aria|jenny|samantha|google.*(বাংলা|bengali|english)|microsoft.*(aria|jenny|zira)/i.test(x.name); })[0];
+      var v = sweet || pool[0];
       if (v) u.voice = v;
       speechSynthesis.speak(u);
     } catch (e) { /* text reply already shown */ }
