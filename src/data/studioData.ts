@@ -519,7 +519,7 @@ export const SOCIAL_LINKS = [
   { name: 'Instagram', href: 'https://instagram.com' },
   { name: 'Dribbble', href: 'https://dribbble.com' },
   { name: 'Behance', href: 'https://behance.net' },
-  { name: 'YouTube', href: 'https://youtube.com' },
+  { name: 'YouTube', href: 'https://www.youtube.com/@SmartAutomationbyEmon' },
   { name: 'LinkedIn', href: 'https://linkedin.com' },
   { name: 'Email', href: `mailto:${seoConfig.email}` },
 ];
