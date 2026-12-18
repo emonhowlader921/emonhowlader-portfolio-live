@@ -398,3 +398,15 @@ try {
 console.log(
   `postbuild-seo: Pre-rendered ${routes.length} routes, dist/sitemap.xml, and dist/robots.txt for ${baseUrl}`
 );
+// Alternative sitemap files for Google fetch (same URLs as sitemap.xml)
+const sitemapUrls = routes.map((r) => `${baseUrl}${r.path === '/' ? '/' : `${r.path.replace(/\/+$/, '')}/`}`);
+const pagesXml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${sitemapUrls.map((url) => `  <url>
+    <loc>${escapeXml(url)}</loc>
+    <lastmod>${today}</lastmod>
+  </url>`).join('\n')}
+</urlset>
+`;
+fs.writeFileSync(path.join(distDir, 'pages.xml'), pagesXml, 'utf8');
+fs.writeFileSync(path.join(distDir, 'sitemap.txt'), `${sitemapUrls.join('\n')}\n`, 'utf8');
