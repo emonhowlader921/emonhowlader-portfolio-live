@@ -518,8 +518,8 @@ export const FAQ_ITEMS: FaqEntry[] = faqContent.items;
 export const SOCIAL_LINKS = [
   { name: 'Instagram', href: 'https://instagram.com' },
   { name: 'Dribbble', href: 'https://dribbble.com' },
-  { name: 'Behance', href: 'https://behance.net' },
+  { name: 'Behance', href: 'https://www.behance.net/emonautomar' },
   { name: 'YouTube', href: 'https://www.youtube.com/@SmartAutomationbyEmon' },
-  { name: 'LinkedIn', href: 'https://linkedin.com' },
+  { name: 'LinkedIn', href: 'https://www.linkedin.com/in/emon-howlader-047b52155' },
   { name: 'Email', href: `mailto:${seoConfig.email}` },
 ];

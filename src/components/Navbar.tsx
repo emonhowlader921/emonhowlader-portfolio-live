@@ -415,7 +415,7 @@ export default function Navbar({
                 </svg>
               </a>
               <a
-                href="https://linkedin.com"
+                href="https://www.linkedin.com/in/emon-howlader-047b52155"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="LinkedIn"
