@@ -35,6 +35,23 @@ collections:
           - { label: "Service Areas", name: "serviceAreas", widget: "string" }
           - { label: "WhatsApp Brief Link", name: "whatsappShareUrl", widget: "string" }
 
+      - name: "siteLinks"
+        label: "Verification Tags & Profile Links (no code needed)"
+        file: "content/site-links.json"
+        fields:
+          - label: "Verification Meta Tags (e.g. Pinterest claim: name = p:domain_verify)"
+            name: "verificationMetas"
+            widget: "list"
+            fields:
+              - { label: "Meta Name", name: "name", widget: "string" }
+              - { label: "Meta Content (code)", name: "content", widget: "string" }
+          - label: "Profile / Social Links (shown in footer)"
+            name: "profileLinks"
+            widget: "list"
+            fields:
+              - { label: "Link Name (e.g. Pinterest)", name: "name", widget: "string" }
+              - { label: "Full URL", name: "url", widget: "string" }
+
       - name: "images"
         label: "Central Image Registry (Replace Photos & Alt Text)"
         file: "content/images.json"
