@@ -112,7 +112,7 @@ function buildJsonLd(canonicalUrl, extraFaq = [], includeGlobalFaq = false) {
   });
 }
 
-function renderHtmlPage({ routePath, title, description, ogImage, extraFaq = [], bodyHtml = '', includeGlobalFaq = false }) {
+function renderHtmlPage({ routePath, title, description, ogImage, extraFaq = [], bodyHtml = '', includeGlobalFaq = false, staticOnly = false }) {
   const cleanPath = routePath === '/' ? '/' : `${routePath.replace(/\/+$/, '')}/`;
   const canonicalUrl = `${baseUrl}${cleanPath}`;
   const fullImage = ogImage.startsWith('http') ? ogImage : `${baseUrl}${ogImage}`;
@@ -153,6 +153,16 @@ function renderHtmlPage({ routePath, title, description, ogImage, extraFaq = [],
   // Voice Assistant widget on every prerendered page
   if (!html.includes('/voice-assistant.js')) {
     html = html.replace('</body>', '<script defer src="/voice-assistant.js"></script>\n  </body>');
+  }
+  if (staticOnly) {
+    // Truly static page (HTML sitemap): the SPA has no /sitemap route, so
+    // booting React would replace the link list with the homepage. Strip the
+    // app bundle and the hidden-prerender style; show the links directly.
+    html = html
+      .replace(/<script type="module"[^>]*><\/script>/i, '')
+      .replace(/<link rel="stylesheet"[^>]*>/gi, '')
+      .replace(/<style data-prerender-flash-fix>[\s\S]*?<\/style>/i,
+        '<style>body{margin:0;background:#04101f;color:#e8f4ff;font-family:system-ui,sans-serif}main{max-width:760px;margin:0 auto;padding:48px 24px}h1{font-size:28px}a{color:#22d3ee}li{margin:10px 0}</style>');
   }
   return html;
 }
@@ -436,6 +446,7 @@ writeRouteFile('/sitemap', renderHtmlPage({
   description: 'Sitemap of Emon Howlader portfolio: InDesign automation, Excel automation, hang tag and care label design services, guides and journal articles.',
   ogImage: seo.ogImage,
   bodyHtml: sitemapPageBody,
+  staticOnly: true,
 }));
 
 // RSS feed (/rss.xml) — journal posts first, then main pages
