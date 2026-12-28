@@ -170,10 +170,10 @@ export default function ServiceLandingPage({
             {otherServices.map((s) => (
               <a
                 key={s.slug}
-                href={`/services/${s.slug}`}
+                href={`/services/${s.slug}/`}
                 onClick={(e) => {
                   e.preventDefault();
-                  onNavigate(`/services/${s.slug}`);
+                  onNavigate(`/services/${s.slug}/`);
                 }}
                 className="group rounded-2xl border border-blue-300/18 bg-[#081A3A] p-5 flex flex-col justify-between gap-3 hover:border-[#38BDF8] transition-colors"
               >
@@ -193,10 +193,10 @@ export default function ServiceLandingPage({
             {JOURNAL_ARTICLES.slice(0, 3).map((post) => (
               <a
                 key={post.slug}
-                href={`/journal/${post.slug}`}
+                href={`/journal/${post.slug}/`}
                 onClick={(e) => {
                   e.preventDefault();
-                  onNavigate(`/journal/${post.slug}`);
+                  onNavigate(`/journal/${post.slug}/`);
                 }}
                 className="rounded-full border border-blue-300/20 bg-[#091D42] px-4 py-2 text-xs font-mono text-blue-100 hover:border-[#38BDF8] hover:text-white transition-colors"
               >

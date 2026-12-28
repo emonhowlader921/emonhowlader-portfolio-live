@@ -31,7 +31,7 @@ function StackedWorkCard({
   return (
     <article
       data-cursor="view"
-      onClick={() => onNavigate(`/services/${card.serviceSlug}`)}
+      onClick={() => onNavigate(`/services/${card.serviceSlug}/`)}
       style={{ top: `${84 + stackIndex * 20}px` }}
       className="group lg:sticky relative min-h-[410px] sm:min-h-[490px] lg:min-h-[545px] overflow-hidden rounded-[32px] border border-white/14 bg-[#06142B] p-6 sm:p-10 lg:p-12 flex flex-col justify-between shadow-[0_28px_80px_rgba(2,8,23,0.82)] transition-colors duration-300 hover:border-[#38BDF8]/55 cursor-pointer"
     >

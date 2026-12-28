@@ -16,7 +16,7 @@ const SITEMAP = [
   { label: 'Home', href: '#top' },
   { label: 'Services', href: '#services' },
   { label: 'Work', href: '#work' },
-  { label: 'FAQ', href: '/faq' },
+  { label: 'FAQ', href: '/faq/' },
   { label: 'Journal', href: '#journal' },
 ];
 
@@ -156,11 +156,11 @@ export default function Footer({ onNavigate, onOpenContact }: FooterProps) {
               {CUSTOM_PAGES.filter((p) => p.showInMenu).map((page) => (
                 <li key={page.slug}>
                   <a
-                    href={`/${page.slug}`}
+                    href={`/${page.slug}/`}
                     data-cursor="footer"
                     onClick={(e) => {
                       e.preventDefault();
-                      onNavigate(`/${page.slug}`);
+                      onNavigate(`/${page.slug}/`);
                     }}
                     className="group relative inline-flex items-center text-sm text-[#7DD3FC] transition-all duration-200 hover:pl-6 hover:text-white"
                   >
@@ -172,6 +172,8 @@ export default function Footer({ onNavigate, onOpenContact }: FooterProps) {
                   </a>
                 </li>
               ))}
+              <li><a href="/sitemap/" className="text-sm text-[#7DD3FC] hover:text-white transition-colors">Sitemap — All Pages</a></li>
+              <li><a href="/rss.xml" className="text-sm text-[#7DD3FC] hover:text-white transition-colors">RSS Feed</a></li>
             </ul>
           </div>
 
@@ -201,13 +203,13 @@ export default function Footer({ onNavigate, onOpenContact }: FooterProps) {
               ))}
             </ul>
             <div className="pt-1 flex flex-wrap gap-x-3 gap-y-1 text-xs font-mono text-blue-200/65">
-              {SERVICES.slice(0, 3).map((srv) => (
+              {SERVICES.map((srv) => (
                 <a
                   key={srv.slug}
-                  href={`/services/${srv.slug}`}
+                  href={`/services/${srv.slug}/`}
                   onClick={(e) => {
                     e.preventDefault();
-                    onNavigate(`/services/${srv.slug}`);
+                    onNavigate(`/services/${srv.slug}/`);
                   }}
                   className="hover:text-[#38BDF8] transition-colors"
                 >
@@ -306,7 +308,7 @@ export default function Footer({ onNavigate, onOpenContact }: FooterProps) {
 
           <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-5 font-mono">
             <a
-              href="/faq"
+              href="/faq/"
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('/faq');

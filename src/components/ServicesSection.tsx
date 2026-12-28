@@ -273,10 +273,10 @@ export default function ServicesSection({ onOpenContact, onNavigate }: ServicesS
                                 {service.timeline}
                               </span>
                               <a
-                                href={`/services/${service.slug}`}
+                                href={`/services/${service.slug}/`}
                                 onClick={(e) => {
                                   e.preventDefault();
-                                  onNavigate(`/services/${service.slug}`);
+                                  onNavigate(`/services/${service.slug}/`);
                                 }}
                                 className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#7DD3FC] hover:text-white underline decoration-[#38BDF8]/60 underline-offset-4 transition-colors"
                               >

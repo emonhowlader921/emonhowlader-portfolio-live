@@ -220,8 +220,8 @@ export default function Navbar({
                       {SERVICES.map((srv) => (
                         <a
                           key={srv.slug}
-                          href={`/services/${srv.slug}`}
-                          onClick={(e) => handleLinkClick(e, `/services/${srv.slug}`)}
+                          href={`/services/${srv.slug}/`}
+                          onClick={(e) => handleLinkClick(e, `/services/${srv.slug}/`)}
                           className="block rounded-xl px-2.5 py-1.5 text-xs font-medium text-blue-100/80 transition-colors hover:bg-[#2563EB] hover:text-white truncate"
                         >
                           {srv.title}
@@ -256,8 +256,8 @@ export default function Navbar({
                     {SERVICES.map((srv) => (
                       <a
                         key={srv.slug}
-                        href={`/services/${srv.slug}`}
-                        onClick={(e) => handleLinkClick(e, `/services/${srv.slug}`)}
+                        href={`/services/${srv.slug}/`}
+                        onClick={(e) => handleLinkClick(e, `/services/${srv.slug}/`)}
                         className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium text-blue-100/90 transition-colors hover:bg-[#2563EB] hover:text-white"
                       >
                         <span className="font-mono text-[11px] text-[#38BDF8]">{srv.number}</span>

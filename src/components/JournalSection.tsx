@@ -101,11 +101,11 @@ export default function JournalSection({ onNavigate }: JournalSectionProps) {
             <div className="lg:col-span-5">
               {featuredArticle && (
                 <a
-                  href={`/journal/${featuredArticle.slug}`}
+                  href={`/journal/${featuredArticle.slug}/`}
                   data-cursor="read"
                   onClick={(e) => {
                     e.preventDefault();
-                    onNavigate(`/journal/${featuredArticle.slug}`);
+                    onNavigate(`/journal/${featuredArticle.slug}/`);
                   }}
                   className="group block overflow-hidden rounded-3xl border border-blue-300/20 bg-[#081A3A] transition-colors hover:border-[#38BDF8]/55"
                 >
@@ -150,11 +150,11 @@ export default function JournalSection({ onNavigate }: JournalSectionProps) {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -10 }}
                       transition={{ duration: 0.22 }}
-                      href={`/journal/${article.slug}`}
+                      href={`/journal/${article.slug}/`}
                       data-cursor="read"
                       onClick={(e) => {
                         e.preventDefault();
-                        onNavigate(`/journal/${article.slug}`);
+                        onNavigate(`/journal/${article.slug}/`);
                       }}
                       onMouseEnter={() => setHoveredIdx(idx)}
                       onFocus={() => setHoveredIdx(idx)}

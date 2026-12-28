@@ -115,10 +115,10 @@ export default function ArticleOrPageView({
           {SERVICES.map((s) => (
             <a
               key={s.slug}
-              href={`/services/${s.slug}`}
+              href={`/services/${s.slug}/`}
               onClick={(e) => {
                 e.preventDefault();
-                onNavigate(`/services/${s.slug}`);
+                onNavigate(`/services/${s.slug}/`);
               }}
               className="rounded-full border border-blue-300/20 bg-[#081A3A] px-3.5 py-1.5 font-mono text-xs text-blue-100 hover:border-[#38BDF8] hover:text-white transition-colors"
             >
