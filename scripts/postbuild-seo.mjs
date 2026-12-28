@@ -29,6 +29,12 @@ const services = readJson('services.json').items;
 const faq = readJson('faq.json').items;
 const journal = readJson('journal.json').posts.filter((p) => p.status !== 'draft');
 const pages = readJson('pages.json').pages.filter((p) => p.status !== 'draft');
+let siteLinks = { verificationMetas: [], profileLinks: [] };
+try { siteLinks = readJson('site-links.json'); } catch { /* optional bypass file */ }
+const verificationMetasHtml = (siteLinks.verificationMetas || [])
+  .filter((m) => m && m.name && m.content)
+  .map((m) => `<meta name="${escapeHtml(m.name)}" content="${escapeHtml(m.content)}" />`)
+  .join('\n    ');
 
 const baseUrl = (seo.canonicalBaseUrl || 'https://emonhowlader.pages.dev').replace(/\/+$/, '');
 const distIndexPath = path.join(distDir, 'index.html');
@@ -126,6 +132,8 @@ function renderHtmlPage({ routePath, title, description, ogImage, extraFaq = [],
     <meta name="twitter:title" content="${escapeHtml(title)}" />
     <meta name="twitter:description" content="${escapeHtml(description)}" />
     <meta name="twitter:image" content="${escapeHtml(fullImage)}" />
+    ${verificationMetasHtml}
+    <link rel="alternate" type="application/rss+xml" title="${escapeHtml(seo.ownerName)} — Journal RSS" href="/rss.xml" />
     <script type="application/ld+json" data-dynamic-seo="true">${buildJsonLd(canonicalUrl, extraFaq, includeGlobalFaq)}</script>
   `;
 
@@ -135,6 +143,7 @@ function renderHtmlPage({ routePath, title, description, ogImage, extraFaq = [],
     .replace(/<meta[^>]+name=["'](description|keywords|twitter:card|twitter:title|twitter:description|twitter:image)["'][^>]*>/gi, '')
     .replace(/<meta[^>]+property=["'](og:title|og:description|og:image|og:url|og:type)["'][^>]*>/gi, '')
     .replace(/<link[^>]+rel=["']canonical["'][^>]*>/gi, '')
+    .replace(/<link[^>]+rel=["']alternate["'][^>]*>/gi, '')
     .replace('<head>', `<head>\n${seoHeadBlock}`);
 
   // Provide clean semantic HTML inside #root for crawlers before React mounts
@@ -179,6 +188,7 @@ const navLinksHtml = `
       ${pages.map((p) => `<li><a href="/${escapeHtml(p.slug)}/">${escapeHtml(anchorText[p.slug] || p.title)}</a></li>`).join('\n')}
       <li><a href="/excel/">Excel Automation Templates with Macros — Download Demos</a></li>
       <li><a href="/faq/">How to Generate Hang Tags from Excel — FAQ</a></li>
+      <li><a href="/sitemap/">Sitemap — All Pages of Emon Howlader Portfolio</a></li>
       ${journal.map((p) => `<li><a href="/journal/${escapeHtml(p.slug)}/">${escapeHtml(p.title)}</a></li>`).join('\n')}
     </ul>
   </nav>
@@ -365,6 +375,7 @@ Disallow: /admin/
 Disallow: /api/
 
 Sitemap: ${baseUrl}/sitemap.xml
+Sitemap: ${baseUrl}/rss.xml
 `;
 fs.writeFileSync(path.join(distDir, 'robots.txt'), robotsTxt, 'utf8');
 
@@ -410,3 +421,63 @@ ${sitemapUrls.map((url) => `  <url>
 `;
 fs.writeFileSync(path.join(distDir, 'pages.xml'), pagesXml, 'utf8');
 fs.writeFileSync(path.join(distDir, 'sitemap.txt'), `${sitemapUrls.join('\n')}\n`, 'utf8');
+
+// HTML sitemap page (/sitemap/) — plain static links to every route
+const sitemapPageBody = `
+  <main data-prerender="seo-fallback">
+    <h1>Sitemap — Emon Howlader, Garments Accessories Design and Automation</h1>
+    <p>All pages of the portfolio of Emon Howlader, Senior Graphic Designer in Bangladesh: services, guides, journal articles and Excel automation templates.</p>
+    ${navLinksHtml}
+  </main>
+`;
+writeRouteFile('/sitemap', renderHtmlPage({
+  routePath: '/sitemap',
+  title: `Sitemap | ${seo.ownerName} — Garments Accessories Design and Automation`,
+  description: 'Sitemap of Emon Howlader portfolio: InDesign automation, Excel automation, hang tag and care label design services, guides and journal articles.',
+  ogImage: seo.ogImage,
+  bodyHtml: sitemapPageBody,
+}));
+
+// RSS feed (/rss.xml) — journal posts first, then main pages
+const rssItems = [
+  ...journal.map((post) => ({
+    title: post.title,
+    link: `${baseUrl}/journal/${post.slug}/`,
+    description: post.seoDescription || post.caption || '',
+    pubDate: new Date().toUTCString(),
+  })),
+  ...services.map((sv) => ({
+    title: sv.seoTitle || sv.title,
+    link: `${baseUrl}/services/${sv.slug}/`,
+    description: sv.seoDescription || sv.summary || '',
+    pubDate: new Date().toUTCString(),
+  })),
+  ...pages.map((pg) => ({
+    title: pg.seoTitle || pg.title,
+    link: `${baseUrl}/${pg.slug}/`,
+    description: pg.seoDescription || '',
+    pubDate: new Date().toUTCString(),
+  })),
+  { title: 'Excel Automation Templates with Macros', link: `${baseUrl}/excel/`, description: 'Downloadable Excel macro template demos by Emon Howlader.', pubDate: new Date().toUTCString() },
+];
+const rssXml = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>${escapeXml(seo.ownerName)} — ${escapeXml(seo.siteName)}</title>
+    <link>${baseUrl}/</link>
+    <atom:link href="${baseUrl}/rss.xml" rel="self" type="application/rss+xml" />
+    <description>${escapeXml(seo.metaDescription)}</description>
+    <language>en</language>
+    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
+${rssItems.map((i) => `    <item>
+      <title>${escapeXml(i.title)}</title>
+      <link>${escapeXml(i.link)}</link>
+      <guid isPermaLink="true">${escapeXml(i.link)}</guid>
+      <description>${escapeXml(i.description)}</description>
+      <pubDate>${i.pubDate}</pubDate>
+    </item>`).join('\n')}
+  </channel>
+</rss>
+`;
+fs.writeFileSync(path.join(distDir, 'rss.xml'), rssXml, 'utf8');
+console.log('postbuild-seo: /sitemap/ page and /rss.xml written');
