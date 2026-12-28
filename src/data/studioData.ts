@@ -3,6 +3,7 @@ import servicesContent from '../../content/services.json';
 import faqContent from '../../content/faq.json';
 import journalContent from '../../content/journal.json';
 import pagesContent from '../../content/pages.json';
+import siteLinksContent from '../../content/site-links.json';
 import { SITE_IMAGES, getImageSlot } from '../config/siteImages';
 
 export const UPLOADED_ASSETS = {
@@ -516,10 +517,6 @@ export interface FaqEntry {
 export const FAQ_ITEMS: FaqEntry[] = faqContent.items;
 
 export const SOCIAL_LINKS = [
-  { name: 'Instagram', href: 'https://instagram.com' },
-  { name: 'Dribbble', href: 'https://dribbble.com' },
-  { name: 'Behance', href: 'https://www.behance.net/emonautomar' },
-  { name: 'YouTube', href: 'https://www.youtube.com/@SmartAutomationbyEmon' },
-  { name: 'LinkedIn', href: 'https://www.linkedin.com/in/emon-howlader-047b52155' },
+  ...(siteLinksContent.profileLinks || []).map((l) => ({ name: l.name, href: l.url })),
   { name: 'Email', href: `mailto:${seoConfig.email}` },
 ];
