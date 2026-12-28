@@ -1,0 +1,26 @@
+{
+  "verificationMetas": [
+    {
+      "name": "p:domain_verify",
+      "content": "ac74541010b7749aa140eecdd1754bb7"
+    }
+  ],
+  "profileLinks": [
+    {
+      "name": "Behance",
+      "url": "https://www.behance.net/emonautomar"
+    },
+    {
+      "name": "Pinterest",
+      "url": "https://www.pinterest.com/emonhowladerdesign/"
+    },
+    {
+      "name": "YouTube",
+      "url": "https://www.youtube.com/@SmartAutomationbyEmon"
+    },
+    {
+      "name": "LinkedIn",
+      "url": "https://www.linkedin.com/in/emon-howlader-047b52155"
+    }
+  ]
+}
